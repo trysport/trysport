@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T RYSPORT ZLÍN – ukázka webu</title>
+<meta name="claude:search" content="TRYSPORT ZLÍN je web, který podle krátkého dotazníku o deseti otázkách doporučí tři nejvhodnější sporty a ukáže, kde je ve Zlíně vyzkoušet. Návštěvník projde pět kroků po dvou otázkách a dostane karty s mírou shody, místem a orientační cenou. Svěží vzhled v růžové a zelené. Sportovní kvíz, doporučovač sportu.">
+<meta name="description" content="Odpověz na 10 jednoduchých otázek a objev sporty, které ti nejvíc sednou – i s místy ve Zlíně.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUUllTUE9SVCBaTMONTiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTgiIGZpbGw9IiMxRTZCNTIiLz4KICA8Y2lyY2xlIGN4PSIzOCIgY3k9IjE1IiByPSI2IiBmaWxsPSIjRjJBN0JCIi8+CiAgPHBhdGggZD0iTTE1IDUwIEwyNiAzOSBMMzMgNDMgTDM2IDMxIEw0NSAzNyBNMjQgMjggTDM1IDI1IEw0NCAyMiBNMzYgMzEgTDMxIDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTEwIDU2IFEzMiA0NyA1NCA1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjJBN0JCIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* TRYSPORT ZLÍN – vzhled. Paleta: hluboká zelená + růžová + krémová. */
+:root {
+  color-scheme: light;
+  --green: #1E6B52; --green-dark: #144a39; --green-soft: #E3F1EA;
+  --pink: #C9446B; --pink-light: #F2A7BB; --pink-soft: #FCE6EC;
+  --cream: #FBF7F1; --white: #FFFDFB; --ink: #1F2A26; --muted: #56635E; --line: #E6E0D7;
+  --radius: 20px; --shadow: 0 10px 30px rgba(30, 60, 50, .08);
+  --font: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.6 var(--font); overflow-x: clip; }
+img { max-width: 100%; }
+a { color: var(--green); }
+h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; letter-spacing: -.02em; }
+h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; }
+h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+h3 { font-size: 20px; font-weight: 700; }
+p { margin: 0 0 1em; }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Tlačítka */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px;
+  border-radius: 999px; border: 2px solid transparent; font: 700 16px var(--font); cursor: pointer; text-decoration: none;
+  transition: transform .15s, background .2s, box-shadow .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--pink); color: #fff; box-shadow: 0 8px 20px rgba(201, 68, 107, .28); }
+.btn-primary:hover { background: #b33a5e; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-ghost { background: transparent; color: var(--green); border-color: var(--green); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* Hlavička */
+.top { position: sticky; top: 0; z-index: 20; background: rgba(251, 247, 241, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; letter-spacing: .02em; }
+.brand img { width: 40px; height: 40px; }
+.brand b { color: var(--pink); }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav a { padding: 10px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 15px; }
+.nav a:hover { background: var(--green-soft); }
+.nav .cta { background: var(--green); color: #fff; }
+.nav .cta:hover { background: var(--green-dark); }
+@media (max-width: 760px) { .nav a:not(.cta) { display: none; } }
+
+.notice { background: #FFF3C4; color: #5a4600; font-size: 14px; text-align: center; padding: 8px 16px; }
+
+/* Hero */
+.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); background:
+  radial-gradient(circle at 85% 20%, var(--pink-soft) 0 220px, transparent 221px),
+  radial-gradient(circle at 70% 90%, var(--green-soft) 0 260px, transparent 261px), var(--cream); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; }
+.hero h1 span { color: var(--pink); }
+.hero .lead { font-size: 19px; color: var(--muted); max-width: 30em; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.hero-facts { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 36px; }
+.hero-facts b { display: block; font-size: 30px; color: var(--green); line-height: 1; }
+.hero-facts span { font-size: 14px; color: var(--muted); }
+.preview { background: var(--white); border-radius: 28px; padding: 24px; box-shadow: var(--shadow); transform: rotate(1.5deg); }
+.preview .tag { font-size: 12px; color: var(--muted); }
+.preview .bar { height: 8px; background: var(--green-soft); border-radius: 99px; margin: 10px 0 18px; }
+.preview .bar i { display: block; height: 100%; width: 40%; background: var(--green); border-radius: inherit; }
+.preview .opt { border: 2px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 8px; font-size: 15px; }
+.preview .opt.on { border-color: var(--pink); background: var(--pink-soft); }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } .preview { transform: none; } }
+
+/* Sekce */
+.band { padding: clamp(48px, 7vw, 88px) 0; }
+.band.white { background: var(--white); }
+.band.green { background: var(--green); color: #fff; }
+.band.green .muted { color: #CFE6DB; }
+.steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 32px; }
+.step-card { background: var(--cream); border-radius: var(--radius); padding: 28px; }
+.step-card .n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--pink); color: #fff; font-weight: 800; margin-bottom: 14px; }
+@media (max-width: 760px) { .steps3 { grid-template-columns: minmax(0, 1fr); } }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+@media (max-width: 760px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.contact-card { background: var(--white); color: var(--ink); border-radius: var(--radius); padding: 28px; }
+.contact-card a { font-weight: 700; font-size: 20px; word-break: break-all; }
+
+footer { padding: 32px 0 48px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; gap: 16px 32px; flex-wrap: wrap; justify-content: space-between; }
+footer a { color: var(--muted); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; font: inherit; cursor: pointer; }
+
+/* Dotazník */
+.view { display: none; }
+.view.active { display: block; animation: fade .35s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.quiz { max-width: 860px; margin: 0 auto; padding: 32px 0 64px; }
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.progress-head strong { font-size: 18px; }
+.progress { height: 10px; background: #EFE8DE; border-radius: 99px; overflow: hidden; margin: 10px 0 8px; }
+.progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--green), #2f8f6e); border-radius: inherit; transition: width .4s ease; }
+.dots { display: flex; gap: 6px; margin-bottom: 24px; }
+.dots span { flex: 1; height: 4px; border-radius: 4px; background: #EFE8DE; }
+.dots span.done { background: var(--pink-light); }
+.dots span.now { background: var(--pink); }
+.qcard { background: var(--white); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); box-shadow: var(--shadow); margin-bottom: 20px; }
+.qcard.slide-in { animation: slide .35s ease; }
+@keyframes slide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.qcard.slide-back { animation: slideb .35s ease; }
+@keyframes slideb { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+.qnum { display: inline-block; font-size: 13px; font-weight: 700; color: var(--pink); background: var(--pink-soft); border-radius: 99px; padding: 3px 10px; margin-bottom: 10px; }
+.qcard h2 { font-size: clamp(22px, 3vw, 28px); margin-top: 4px; }
+.qhint { font-size: 14px; color: var(--muted); margin: -4px 0 14px; }
+.opts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border: 2px solid var(--line);
+  border-radius: 16px; background: var(--white); cursor: pointer; transition: border-color .15s, background .15s; font-size: 15px; }
+.opt:hover { border-color: var(--pink-light); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt .mark { flex: none; width: 22px; height: 22px; border: 2px solid #B9B1A5; border-radius: 50%; display: grid; place-items: center; }
+.opt.multi .mark { border-radius: 7px; }
+.opt.on { border-color: var(--pink); background: var(--pink-soft); }
+.opt.on .mark { background: var(--pink); border-color: var(--pink); }
+.opt.on .mark::after { content: ''; width: 8px; height: 8px; background: #fff; border-radius: 50%; }
+.opt.multi.on .mark::after { width: 10px; height: 5px; background: none; border: solid #fff; border-width: 0 0 2.5px 2.5px; border-radius: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.opt.off { opacity: .45; cursor: not-allowed; }
+.opt:has(input:focus-visible) { outline: 3px solid var(--pink); outline-offset: 2px; }
+.qcard.missing { box-shadow: 0 0 0 3px #E8A33D, var(--shadow); }
+.err { color: #9a3b00; font-weight: 600; font-size: 14px; margin-top: 12px; display: none; }
+.qcard.missing .err { display: block; }
+.quiz-nav { display: flex; justify-content: space-between; gap: 12px; position: sticky; bottom: 0; padding: 14px 0; background: linear-gradient(transparent, var(--cream) 30%); }
+
+/* Výsledky */
+.results { padding: 40px 0 72px; }
+.results-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
+@media (max-width: 960px) { .cards3 { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; } }
+.rcard { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; animation: rise .5s ease both; }
+.rcard:nth-child(2) { animation-delay: .1s; } .rcard:nth-child(3) { animation-delay: .2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.rcard.first { outline: 3px solid var(--pink); }
+.art { position: relative; aspect-ratio: 16 / 10; }
+.art svg, .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rank { position: absolute; top: 14px; left: 14px; background: var(--white); color: var(--ink); font-weight: 800; border-radius: 99px; padding: 6px 14px; font-size: 14px; }
+.pct { position: absolute; bottom: 14px; right: 14px; background: var(--green); color: #fff; border-radius: 16px; padding: 8px 14px; text-align: right; line-height: 1.1; }
+.pct b { font-size: 28px; display: block; }
+.pct small { font-size: 11px; opacity: .9; }
+.rbody { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.rbody h3 { font-size: 24px; margin: 0; }
+.meta { display: grid; gap: 8px; font-size: 15px; }
+.meta div { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 8px; }
+.meta strong { color: var(--muted); font-size: 13px; text-transform: none; padding-top: 2px; }
+.why { background: var(--green-soft); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.warn { background: #FFF3C4; color: #4d3c00; border-radius: 14px; padding: 10px 14px; font-size: 13px; }
+.rbody .btn { margin-top: auto; }
+.lowmatch { background: var(--pink-soft); border-radius: 16px; padding: 16px 20px; max-width: 760px; margin: 0 auto 28px; text-align: center; }
+.results-foot { text-align: center; margin-top: 40px; }
+
+/* Detail sportu */
+dialog { border: 0; border-radius: 24px; padding: 0; width: min(720px, 100% - 24px); max-height: 90vh; box-shadow: 0 30px 80px rgba(0, 0, 0, .25); color: var(--ink); background: var(--white); }
+dialog::backdrop { background: rgba(20, 35, 30, .5); }
+.dlg-head { position: relative; aspect-ratio: 16 / 6; }
+.dlg-head svg, .dlg-head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dlg-close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--white); font-size: 22px; cursor: pointer; }
+.dlg-body { padding: 24px; }
+.facts { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 8px 16px; font-size: 15px; margin: 16px 0; }
+.facts dt { font-weight: 700; color: var(--muted); }
+.facts dd { margin: 0; }
+@media (max-width: 560px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dd { margin-bottom: 8px; } }
+
+/* Text stránky */
+.page { max-width: 760px; margin: 0 auto; padding: 48px 0 72px; }
+.page h2 { margin-top: 1.4em; font-size: 26px; }
+
+/* Lišta souhlasu */
+.consent { position: fixed; z-index: 50; left: 16px; right: 16px; bottom: 16px; max-width: 640px; margin-inline: auto; background: var(--white);
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .18); padding: 20px; display: none; }
+.consent.show { display: block; animation: rise .4s ease; }
+.consent .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+</style>
+</head>
+<body>
+<div class="notice" id="notice" hidden></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" data-go="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUUllTUE9SVCBaTMONTiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTgiIGZpbGw9IiMxRTZCNTIiLz4KICA8Y2lyY2xlIGN4PSIzOCIgY3k9IjE1IiByPSI2IiBmaWxsPSIjRjJBN0JCIi8+CiAgPHBhdGggZD0iTTE1IDUwIEwyNiAzOSBMMzMgNDMgTDM2IDMxIEw0NSAzNyBNMjQgMjggTDM1IDI1IEw0NCAyMiBNMzYgMzEgTDMxIDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTEwIDU2IFEzMiA0NyA1NCA1NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjJBN0JCIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="40" height="40"><span>TRYSPORT <b>ZLÍN</b></span></a>
+    <nav class="nav" aria-label="Hlavní navigace">
+      <a href="#jak-to-funguje">Jak to funguje?</a>
+      <a href="#o-projektu">O projektu</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="cta" href="#dotaznik">Najít sport</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ÚVOD -->
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Najdi sport, který ti <span>sedne!</span></h1>
+        <p class="lead">Odpověz na 10 jednoduchých otázek a objev sportovní aktivity, které ti nejvíce vyhovují – i s konkrétními místy ve Zlíně.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#dotaznik">Najít svůj sport</a>
+          <a class="btn btn-ghost" href="#jak-to-funguje">Jak to funguje?</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>50</b><span>sportů a aktivit ve Zlíně</span></div>
+          <div><b>10</b><span>otázek, asi 2 minuty</span></div>
+          <div><b>TOP 3</b><span>doporučení na míru</span></div>
+        </div>
+      </div>
+      <div class="preview" aria-hidden="true">
+        <div class="tag">Ukázka dotazníku</div>
+        <div class="bar"><i></i></div>
+        <div class="qnum">Otázka 3</div>
+        <h3>Kde bys nejraději sportoval/a?</h3>
+        <div class="opt">V interiéru (fitness centrum, sportovní hala, studio).</div>
+        <div class="opt on">Venku, na čerstvém vzduchu.</div>
+        <div class="opt">Nemám preferenci.</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band white" id="jak-to-funguje">
+    <div class="wrap">
+      <h2>Jak to funguje?</h2>
+      <p class="muted">Tři kroky a víš, co zkusit jako první.</p>
+      <div class="steps3">
+        <div class="step-card"><div class="n">1</div><h3>Odpovíš na 10 otázek</h3><p class="muted">Pět krátkých kroků, v každém dvě otázky: co od sportu čekáš, kolik máš času, jakou intenzitu a cenu chceš.</p></div>
+        <div class="step-card"><div class="n">2</div><h3>Porovnáme tě s 50 sporty</h3><p class="muted">Tvoje odpovědi porovnáme s databází 50 sportů a aktivit, které jsou dostupné ve Zlíně a Zlíně-Kostelci.</p></div>
+        <div class="step-card"><div class="n">3</div><h3>Dostaneš TOP 3</h3><p class="muted">Tři nejlepší shody s mírou shody, místem, orientační cenou a odkazem na poskytovatele.</p></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn btn-primary" href="#dotaznik">Začít dotazník</a></p>
+    </div>
+  </section>
+
+  <section class="band green" id="o-projektu">
+    <div class="wrap split">
+      <div>
+        <h2>O projektu</h2>
+        <p>TRYSPORT ZLÍN je studentský projekt. Chceme lidem ve Zlíně usnadnit výběr sportu – ať s pohybem teprve začínají, nebo už sportují a hledají něco nového.</p>
+        <p class="muted">Mnoho lidí by rádo sportovalo, ale neví, co jim bude sedět ani kde to ve Zlíně zkusit. Informace jsou rozházené po webech klubů a sportovišť. Proto jsme je posbíraly na jedno místo.</p>
+      </div>
+      <div>
+        <h3>Co v databázi najdeš</h3>
+        <div class="chips">
+          <span class="chip">Skupinové lekce</span><span class="chip">Tanec</span><span class="chip">Jóga a pilates</span>
+          <span class="chip">Míčové sporty</span><span class="chip">Lezení</span><span class="chip">Plavání</span>
+          <span class="chip">Zimní sporty</span><span class="chip">Bojové sporty</span>
+        </div>
+        <p class="muted small" style="margin-top:16px">Údaje jsme ověřovaly na veřejných webech poskytovatelů k 20. 12. 2026. Ceny, rozvrhy a podmínky se mohou měnit – před návštěvou je vždy ověř u poskytovatele.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="kontakt">
+    <div class="wrap split">
+      <div>
+        <h2>Kontakt</h2>
+        <p class="muted">Chybí ti v databázi sport, našel/našla jsi chybu, nebo provozuješ sportoviště ve Zlíně? Napiš nám.</p>
+      </div>
+      <div class="contact-card">
+        <p class="muted small" style="margin:0">E-mail</p>
+        <a href="mailto:trysportzlin@gmail.com">trysportzlin@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- DOTAZNÍK -->
+<section class="view" id="view-dotaznik">
+  <div class="wrap quiz">
+    <div class="progress-head">
+      <strong id="step-label">Krok 1 z 5</strong>
+      <span class="muted small" id="step-qs">Otázky 1 a 2</span>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Postup dotazníkem" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" id="progress"><i style="width:20%"></i></div>
+    <div class="dots" id="dots"></div>
+    <form id="quiz-form" novalidate>
+      <div id="qwrap" aria-live="polite"></div>
+      <div class="quiz-nav">
+        <button type="button" class="btn btn-ghost" id="back">Zpět</button>
+        <button type="submit" class="btn btn-primary" id="next">Pokračovat</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- VÝSLEDKY -->
+<section class="view" id="view-vysledky">
+  <div class="wrap results">
+    <div class="results-head">
+      <h1 style="font-size:clamp(30px,5vw,48px)">Tady jsou sporty, které by ti mohly sednout!</h1>
+      <p class="muted">Procento je orientační míra shody s tvými odpověďmi – ne vědecká předpověď, že tě sport bude bavit.</p>
+    </div>
+    <div id="lowmatch"></div>
+    <div class="cards3" id="cards"></div>
+    <div class="results-foot">
+      <a class="btn btn-green" href="#dotaznik" id="restart">Vyplnit dotazník znovu</a>
+      <p class="muted small" style="margin-top:16px">Doporučení mají informativní charakter. Dostupnost aktivit, ceny a podmínky se mohou měnit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOUKROMÍ -->
+<section class="view" id="view-soukromi">
+  <div class="wrap page">
+    <h1 style="font-size:40px">Ochrana soukromí a měření</h1>
+    <p>TRYSPORT ZLÍN nesbírá jména, e-maily, telefonní čísla ani IP adresy návštěvníků.</p>
+    <h2>Co ukládáme</h2>
+    <p>Anonymně ukládáme události potřebné pro statistiky projektu: zobrazení webu, zahájení a dokončení dotazníku, odpovědi na otázky, doporučené sporty a kliknutí na sport. Každá návštěva dostane náhodný identifikátor, který zmizí po zavření stránky.</p>
+    <p>Pokud povolíš anonymní měření, uloží si tvůj prohlížeč náhodný identifikátor zařízení (v localStorage, nejde o cookie). Díky němu poznáme přibližný počet unikátních návštěvníků. Bez souhlasu se tento identifikátor nevytváří.</p>
+    <h2>Proč a jak dlouho</h2>
+    <p>Data slouží jen k vyhodnocení studentského projektu a ke zlepšení doporučení. Uchováváme je nejdéle 12 měsíců, pak se automaticky mažou. Přístup k nim mají jen autorky projektu přes chráněnou administraci.</p>
+    <h2>Tvoje volba</h2>
+    <p>Souhlas s měřením můžeš kdykoli změnit: <button class="linkbtn" type="button" data-consent-open>nastavení měření</button>. Odpovědi v dotazníku se během vyplňování drží jen v tvém prohlížeči (sessionStorage), aby se neztratily při kliknutí na „Zpět“.</p>
+    <p>Dotazy k datům: <a href="mailto:trysportzlin@gmail.com">trysportzlin@gmail.com</a>.</p>
+    <h2>Upozornění</h2>
+    <p>Doporučení mají informativní charakter. Dostupnost aktivit, ceny a podmínky se mohou měnit – před návštěvou je ověř u poskytovatele. Máš-li zdravotní omezení, poraď se o vhodnosti sportu s lékařem.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© TRYSPORT ZLÍN · studentský projekt · <a href="mailto:trysportzlin@gmail.com">trysportzlin@gmail.com</a></span>
+    <span><a href="#soukromi">Ochrana soukromí</a> · <button class="linkbtn" type="button" data-consent-open>Nastavení měření</button></span>
+    <span style="flex-basis:100%">Doporučení mají informativní charakter; dostupnost aktivit, ceny a podmínky se mohou měnit.</span>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title"></dialog>
+
+<div class="consent" id="consent" role="dialog" aria-labelledby="consent-title">
+  <strong id="consent-title">Anonymní měření návštěvnosti</strong>
+  <p class="small muted" style="margin:6px 0 0">Pomůžeš nám vyhodnotit projekt? Měření je anonymní – bez jména, e-mailu i IP adresy. Pro počítání unikátních návštěvníků si prohlížeč uloží náhodné číslo. <a href="#soukromi">Více informací</a></p>
+  <div class="row">
+    <button class="btn btn-green" type="button" data-consent="yes">Povolit měření</button>
+    <button class="btn btn-ghost" type="button" data-consent="no">Jen nezbytné</button>
+  </div>
+</div>
+
+<script>window.TS_API_OFF = true; window.TS_DATA = {"source":"db.xlsx","checkedOn":"2026-12-20","sports":[{"id":1,"name":"Alpinning","nameInExcel":"Alpinning","goals":["kondice","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["dynamika","vytrvalost"],"price":[140,150],"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 50 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Dynamický a energický pohyb; Vytrvalostní pohyb","price":"101–200 Kč (150 Kč; studenti 140 Kč)"},"place":"Sportcentrum Maty, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/"],"note":"Doložena skupinová lekce 50 min. Cena 150 Kč / studentská 140 Kč. Úroveň účastníků není v ceníku specifikována.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":2,"name":"Spinning / Schwinn Cycling","nameInExcel":"Spinning / Schwinn Cycling","goals":["kondice","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["dynamika","vytrvalost"],"price":[140,150],"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 50 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Dynamický a energický pohyb; Vytrvalostní pohyb","price":"101–200 Kč (150 Kč; studenti 140 Kč)"},"place":"Sportcentrum Maty, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/"],"note":"Skupinová lekce 50 min. Cvičební kolo poskytuje studio; speciální vlastní vybavení není potřeba.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":3,"name":"TRX","nameInExcel":"TRX","goals":["sila","kondice"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["sila","dynamika"],"price":null,"altForms":[],"text":{"goals":"Posílit tělo a získat svaly; Zlepšit kondici a vytrvalost","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Silový pohyb; Dynamický a energický pohyb","price":"Maty: samostatná lekce / cenu ověřit podle aktuálního rozvrhu; Vita Sana: nutné členství, skupinové lekce jsou v ceně členství."},"place":"Sportcentrum Maty; Vita Sana Club, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://vitasana.cz/sluzby/lekce/"],"note":"Maty uvádí TRX jako lekci vhodnou pro různé úrovně; Vita Sana má skupinovou lekci v rámci členství. Přesná délka a jednorázová cena k ověření.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":4,"name":"Jumping Fitness","nameInExcel":"Jumping Fitness","goals":["kondice","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["dynamika","vytrvalost"],"price":[140,150],"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 50 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Dynamický a energický pohyb; Vytrvalostní pohyb","price":"101–200 Kč (150 Kč; studenti 140 Kč)"},"place":"Sportcentrum Maty, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/"],"note":"Trampolíny jsou součástí vybavení studia; lekce 50 min.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":5,"name":"Fitbox","nameInExcel":"Fitbox","goals":["kondice","sila"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["dynamika","sila"],"price":[140,150],"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Posílit tělo a získat svaly","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 50 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Dynamický a energický pohyb; Silový pohyb","price":"101–200 Kč (150 Kč; studenti 140 Kč)"},"place":"Sportcentrum Maty, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/"],"note":"Skupinová kondiční lekce 50 min. Nejde o kontaktní bojový sport; pomůcky poskytuje provozovatel.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":6,"name":"HIIT Step","nameInExcel":"HIIT Step","goals":["kondice","sila"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["dynamika","vytrvalost"],"price":[140,150],"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Posílit tělo a získat svaly","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 50 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Dynamický a energický pohyb; Vytrvalostní pohyb","price":"101–200 Kč (150 Kč; studenti 140 Kč)"},"place":"Sportcentrum Maty, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/"],"note":"Stepovací platformy poskytuje studio; lekce 50 min.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":7,"name":"Tabata","nameInExcel":"Tabata","goals":["kondice","sila"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["dynamika","sila"],"price":[140,150],"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Posílit tělo a získat svaly","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 50 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Dynamický a energický pohyb; Silový pohyb","price":"101–200 Kč (150 Kč; studenti 140 Kč)"},"place":"Sportcentrum Maty, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/"],"note":"Skupinový intervalový trénink 50 min; vybavení podle konkrétní lekce poskytuje studio.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":8,"name":"Kruhový funkční trénink","nameInExcel":"Kruhový funkční trénink","goals":["sila","kondice"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["sila","dynamika"],"price":[140,150],"altForms":[],"text":{"goals":"Posílit tělo a získat svaly; Zlepšit kondici a vytrvalost","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 50 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Silový pohyb; Dynamický a energický pohyb","price":"Maty: 150 Kč (studenti 140 Kč) za lekci; Vita Sana: nutné členství, skupinové lekce jsou v ceně členství."},"place":"Sportcentrum Maty; Vita Sana Club, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/","https://vitasana.cz/sluzby/lekce/"],"note":"Maty uvádí lekci 50 min. Vita Sana uvádí kruhový trénink v rámci členství.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":9,"name":"Barre","nameInExcel":"Barre","goals":["sila","flex"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["sila","technika"],"price":null,"altForms":[],"text":{"goals":"Posílit tělo a získat svaly; Zlepšit flexibilitu a koordinaci","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Silový pohyb; Technika a koordinace","price":"Nutné členství ve Vita Sana Clubu; skupinové lekce jsou v ceně členství. Jednorázová cena skupinové lekce není veřejně uvedena."},"place":"Vita Sana Club, Zlín","links":["https://vitasana.cz/sluzby/lekce/"],"note":"Barre je uvedeno mezi příklady skupinových lekcí. Cena je v rámci členství, nikoli veřejně uvedená jednorázová cena.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":10,"name":"Pilates MAT","nameInExcel":"Pilates MAT","goals":["flex","sila"],"season":"all","env":"indoor","form":"group","duration":["30"],"minLevel":1,"equipment":0,"intensity":"low","moves":["klid","sila"],"price":[150,150],"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Posílit tělo a získat svaly","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"Maximálně 30 minut (Maty uvádí 30 min; u jiných poskytovatelů cca 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Nízkou – protáhnout se a příliš se nezadýchat","moves":"Klidný a relaxační pohyb; Silový pohyb","price":"Maty: 150 Kč za lekci (studenti 150 Kč); Vita Sana: nutné členství, skupinové lekce jsou v ceně členství."},"place":"Sportcentrum Maty; Vita Sana Club, Zlín","links":["https://www.sportcentrum-maty.cz/cenik/","https://vitasana.cz/sluzby/lekce/"],"note":"Maty uvádí Pilates 30 min a cenu 150 Kč. Vita Sana má Pilates MAT jako skupinovou lekci v rámci členství.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":11,"name":"Reformer Pilates","nameInExcel":"Reformer Pilates","goals":["flex","sila"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["klid","sila"],"price":null,"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Posílit tělo a získat svaly","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Klidný a relaxační pohyb; Silový pohyb","price":"OVĚŘIT – zlínský rezervační kalendář neuvádí veřejně jednotnou cenu"},"place":"Pink Club Zlín, J. A. Bati 5542","links":["https://www.pinkclub.cz/zlin/"],"note":"Zlínská pobočka se zaměřuje na Reformer Pilates, lekce v malých skupinách do 5 osob. Nepřebírat ceny jiných poboček Pink Club.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":12,"name":"Power Yoga","nameInExcel":"Power Yoga","goals":["flex","sila"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["klid","sila"],"price":[140,150],"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Posílit tělo a získat svaly","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Klidný a relaxační pohyb; Silový pohyb","price":"101–200 Kč (150 Kč; studenti 140 Kč)"},"place":"Sportcentrum Maty, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/"],"note":"Lekce 60 min; podložka a pomůcky jsou součástí studia nebo je nutné potvrdit, zda si účastník nosí vlastní.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":13,"name":"Fly Yoga","nameInExcel":"Fly Yoga","goals":["flex","novinka"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["klid","technika"],"price":[140,150],"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Zažít něco nového, netradičního nebo trochu adrenalinu","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min; Maty uvádí 50 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Klidný a relaxační pohyb; Technika a koordinace","price":"101–200 Kč (Maty 150 Kč; studenti 140 Kč)"},"place":"Sportcentrum Maty, Zlín","links":["https://www.sportcentrum-maty.cz/druhy-cviceni/","https://www.sportcentrum-maty.cz/cenik/"],"note":"Lekce 50 min. Závěsnou síť poskytuje studio.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":14,"name":"Yogalates","nameInExcel":"Yogalates","goals":["flex","sila"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["klid","sila"],"price":null,"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Posílit tělo a získat svaly","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Klidný a relaxační pohyb; Silový pohyb","price":"Nutné členství ve Vita Sana Clubu; skupinové lekce jsou v ceně členství. Jednorázová cena není veřejně uvedena."},"place":"Vita Sana Club, Zlín – střešní studio AIR","links":["https://vitasana.cz/sluzby/lekce/"],"note":"Yogalates je výslovně uveden v nabídce střešního studia AIR; jednorázová cena a délka nejsou zveřejněny. Vita Sana: skupinové lekce jsou v ceně členství; členství je nutné.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":15,"name":"Aerial Hoop","nameInExcel":"Aerial Hoop","goals":["sila","novinka"],"season":"all","env":"indoor","form":"group","duration":["90"],"minLevel":1,"equipment":0,"intensity":"high","moves":["tanec","adrenalin"],"price":null,"altForms":[],"text":{"goals":"Posílit tělo a získat svaly; Zažít něco nového, netradičního nebo trochu adrenalinu","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"60–90 minut (kurz/lekce cca 60–90 min)","level":"Jsem úplný začátečník","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Tanec a rytmus; Dobrodružné a adrenalinové aktivity","price":"OVĚŘIT – cena kurzu není bezpečně doložena v aktuálním veřejném ceníku"},"place":"DANCE institut, Vita Sana Club, Zlín","links":["https://www.danceinstitut.cz/cs/kurzy/aerial-hoop/"],"note":"Existují začátečnické i pokročilé lekce; začátečnická lekce 60 min. Potřebné pomůcky a kruh poskytuje studio. Cena k ověření.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Q10 cena: OVĚŘIT – cena kurzu není bezpečně doložena v aktuálním veřejném ceníku"],"photo":null},{"id":16,"name":"Floor Work","nameInExcel":"Floor Work","goals":["flex","zabava"],"season":"all","env":"indoor","form":"group","duration":["90"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["tanec","technika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"60–90 minut (lekce cca 90 min)","level":"Jsem úplný začátečník","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Tanec a rytmus; Technika a koordinace","price":"OVĚŘIT – cena není na stránce kurzu zveřejněna"},"place":"DANCE institut, Vita Sana Club, Zlín","links":["https://www.danceinstitut.cz/cs/kurzy/floor-work/"],"note":"Kurz je vhodný pro začátečníky i zkušené tanečníky; lekce 90 min. Vhodné oblečení, cvičí se naboso nebo v taneční obuvi.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Q10 cena: OVĚŘIT – cena není na stránce kurzu zveřejněna"],"photo":null},{"id":17,"name":"Zumba","nameInExcel":"Zumba","goals":["kondice","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["tanec","dynamika"],"price":[150,150],"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Tanec a rytmus; Dynamický a energický pohyb","price":"101–200 Kč (jednorázový vstup podle zveřejněné nabídky 150 Kč; ověřit aktuální sazbu)"},"place":"Orianadance, Dům kultury Zlín","links":["https://orianadance.cz/"],"note":"Rozvrh 2026/2027 uvádí Zumbu 60 min. Uváděny jsou i zvýhodněné vstupy; ověřit aktuální ceník při vložení do webu.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":18,"name":"Brazuca","nameInExcel":"Brazuca","goals":["kondice","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"high","moves":["tanec","dynamika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Tanec a rytmus; Dynamický a energický pohyb","price":"OVĚŘIT – aktuální jednorázovou cenu nelze spolehlivě oddělit od kurzovného"},"place":"Orianadance, Dům kultury Zlín","links":["https://orianadance.cz/"],"note":"Brazuca je uvedena v rozvrhu 2026/2027 jako 60min skupinová lekce. Aktuální možnost jednorázového vstupu a cenu ověřit.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":19,"name":"Brazilian Beauty","nameInExcel":"Brazilian Beauty","goals":["kondice","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["tanec","dynamika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Tanec a rytmus; Dynamický a energický pohyb","price":"OVĚŘIT – zveřejněné kurzovné 1 950 Kč není převedeno na ověřenou cenu jedné návštěvy"},"place":"Orianadance, Dům kultury Zlín","links":["https://orianadance.cz/"],"note":"Zveřejněná nabídka uvádí začátečnickou i mírně pokročilou úroveň a lekci 60 min. Cena kurzu je uvedena, počet skutečně konaných lekcí a jednorázová cena k ověření.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Q10 cena: OVĚŘIT – zveřejněné kurzovné 1 950 Kč není převedeno na ověřenou cenu jedné návštěvy"],"photo":null},{"id":20,"name":"Orientální tanec / Belly Dance","nameInExcel":"Orientální tanec / Belly Dance","goals":["flex","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["tanec","technika"],"price":[140,140],"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 50–60 min)","level":"Jsem úplný začátečník","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Tanec a rytmus; Technika a koordinace","price":"101–200 Kč (uvedeno 140 Kč za lekci; aktuální rozvrh ověřit)"},"place":"Orianadance, Zlín","links":["https://orianadance.cz/"],"note":"Orianadance uvádí skupiny pro začátečnice i pokročilé. Rozvrh a cenu je třeba potvrdit pro aktuální běh kurzu.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Q10 cena: 101–200 Kč (uvedeno 140 Kč za lekci; aktuální rozvrh ověřit)"],"photo":null},{"id":21,"name":"Ladies Styling – latinskoamerické tance","nameInExcel":"Ladies Styling – latinskoamerické tance","goals":["zabava","flex"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":3,"equipment":0,"intensity":"mid","moves":["tanec"],"price":[230,230],"altForms":[],"text":{"goals":"Bavit se a užívat si pohyb; Zlepšit flexibilitu a koordinaci","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Sportuji pravidelně a znám základy","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Tanec a rytmus","price":"201–300 Kč (jednorázový vstup kolem 230 Kč; kurzovné lze rozpočítat jinak)"},"place":"Dance Studio Starlight, Jateční 169, Zlín","links":["https://starlight.dance/kurzy"],"note":"Kurz je pro ženy 16+ a mírně pokročilé; jde o sólový tanec v rámci skupinové lekce. Rozvrh aktuálního běhu a cenu jednorázového vstupu ověřit.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Poznámka: Kurz je pro ženy 16+ a mírně pokročilé; jde o sólový tanec v rámci skupinové lekce. Rozvrh aktuálního běhu a cenu jednorázového vstupu ověřit."],"photo":null},{"id":22,"name":"Jazz Dance","nameInExcel":"Jazz Dance","goals":["flex","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["tanec","technika"],"price":[230,230],"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Tanec a rytmus; Technika a koordinace","price":"201–300 Kč (jednorázový vstup 230 Kč u zveřejněného kurzu)"},"place":"Dance Studio Starlight, Jateční 169, Zlín","links":["https://starlight.dance/kurzy"],"note":"Starlight uvádí 16+ kurz pro začátečníky, 60 min; zveřejněné kurzovné 1 599 Kč/10 lekcí, jednorázový vstup 230 Kč. Existují i mírně pokročilé běhy.","status":"OVĚŘENO – PODMÍNKY KURZU","verified":true,"toVerify":[],"photo":null},{"id":23,"name":"West Coast Swing","nameInExcel":"West Coast Swing","goals":["zabava","lide"],"season":"all","env":"indoor","form":"pair","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["tanec","technika"],"price":[240,240],"altForms":[],"text":{"goals":"Bavit se a užívat si pohyb; Poznat nové lidi a sportovat s ostatními","season":"Celoročně","env":"V interiéru","form":"Ve dvojici","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Tanec a rytmus; Technika a koordinace","price":"201–300 Kč (jednorázový vstup 240 Kč; kurz 1 699 Kč/10 lekcí)"},"place":"Dance Studio Starlight, Jateční 169, Zlín","links":["https://starlight.dance/kurzy"],"note":"Párový kurz pro začátečníky 16+, 60 min; uvedená cena jednoho vstupu 240 Kč. Aktuální kurzový termín ověřit.","status":"OVĚŘENO – PODMÍNKY KURZU","verified":true,"toVerify":["Poznámka: Párový kurz pro začátečníky 16+, 60 min; uvedená cena jednoho vstupu 240 Kč. Aktuální kurzový termín ověřit."],"photo":null},{"id":24,"name":"Street Dance","nameInExcel":"Street Dance","goals":["zabava","flex"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["tanec","dynamika"],"price":[230,230],"altForms":[],"text":{"goals":"Bavit se a užívat si pohyb; Zlepšit flexibilitu a koordinaci","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Tanec a rytmus; Dynamický a energický pohyb","price":"201–300 Kč (v minulém zveřejněném běhu 230 Kč za jednorázový vstup; aktuálně ověřit)"},"place":"Dance Studio Starlight, Jateční 169, Zlín","links":["https://starlight.dance/kurzy"],"note":"Starlight má lokální Street Dance kurzy; část zveřejněných kurzů byla pro mládež a některé dospělé běhy skončily. Před doporučením dospělému ověřit aktuální běh.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Q6 úroveň: OVĚŘIT – aktuální kurz dospělých/začátečníků je nutné potvrdit","Q10 cena: 201–300 Kč (v minulém zveřejněném běhu 230 Kč za jednorázový vstup; aktuálně ověřit)","Poznámka: Starlight má lokální Street Dance kurzy; část zveřejněných kurzů byla pro mládež a některé dospělé běhy skončily. Před doporučením dospělému ověřit aktuální běh."],"photo":null},{"id":25,"name":"Badminton","nameInExcel":"Badminton","goals":["zabava","kondice"],"season":"all","env":"indoor","form":"pair","duration":["60"],"minLevel":1,"equipment":1,"intensity":"mid","moves":["technika","dynamika"],"price":[150,180],"altForms":[],"text":{"goals":"Bavit se a užívat si pohyb; Zlepšit kondici a vytrvalost","season":"Celoročně","env":"V interiéru","form":"Ve dvojici","duration":"30–60 minut (rezervace kurtu 60 min)","level":"Jsem úplný začátečník","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Technika a koordinace; Dynamický a energický pohyb","price":"150–180 Kč/osoba za 1 hodinu při minimálně 2 hráčích (kurt 300–360 Kč/h ÷ 2); zapůjčení rakety 50 Kč/h a míček 30 Kč/h navíc."},"place":"Sportcentrum Maty, Růmy 5470, Zlín","links":["https://www.sportcentrum-maty.cz/cenik-badminton-tenis/"],"note":"Maty uvádí kurt/hodinu 300 Kč (06–15), 360 Kč (15–22), víkend 330 Kč; půjčení rakety 50 Kč/h, bot 50 Kč/h, míček 30 Kč/h. Vydělit počtem hráčů.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Q10 cena: VARIABILNÍ – kurt 300–360 Kč/h; cena na osobu závisí na počtu hráčů a půjčovném"],"photo":null},{"id":26,"name":"Tenis","nameInExcel":"Tenis","goals":["kondice","rozvoj"],"season":"all","env":"both","form":"pair","duration":["60"],"minLevel":1,"equipment":1,"intensity":"mid","moves":["technika","dynamika"],"price":[125,295],"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Zlepšovat sportovní schopnosti","season":"Celoročně","env":"V interiéru i venku","form":"Ve dvojici","duration":"30–60 minut (rezervace kurtu 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Technika a koordinace; Dynamický a energický pohyb","price":"125–295 Kč/osoba za 1 hodinu při minimálně 2 hráčích (venkovní kurt 250 Kč/h ÷ 2; vnitřní kurt 400–590 Kč/h ÷ 2); půjčovné rakety 70 Kč/h a bot 50 Kč/h navíc."},"place":"Sportcentrum Maty; STEZA Vršava; STEZA Mladcová, Zlín","links":["https://www.sportcentrum-maty.cz/cenik-badminton-tenis/","https://www.stezazlin.cz/tenisovy-areal-vrsava","https://www.stezazlin.cz/tenisovy-areal-mladcova"],"note":"Maty půjčuje raketu 70 Kč/h a boty 50 Kč/h. STEZA má 13 venkovních a 4 kryté kurty na Vršavě; další venkovní kurty v Mladcové. Cena je pronájem kurtu, nikoli osoba.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Q6 úroveň: Jsem úplný začátečník (rekreační hra); lekce pro začátečníky ověřit","Q10 cena: VARIABILNÍ – cena za kurt 200–590 Kč/h podle areálu/času; na osobu dle počtu hráčů"],"photo":null},{"id":27,"name":"Plavání (indoor)","nameInExcel":"Plavání (indoor)","goals":["kondice","flex"],"season":"all","env":"indoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["vytrvalost"],"price":[100,100],"altForms":[{"form":"group","label":"Výuka plavání dospělých (skupinová lekce)","price":[220,220],"duration":["60"],"source":"Poznámka v databázi: Výuka plavání dospělých 60 min 220 Kč."}],"text":{"goals":"Zlepšit kondici a vytrvalost; Zlepšit flexibilitu a koordinaci","season":"Celoročně","env":"V interiéru","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle zvoleného vstupu)","level":"Jsem úplný začátečník – STEZA uvádí výuku plavání dospělých; samostatné plavání vyžaduje plaveckou způsobilost","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Vytrvalostní pohyb","price":"Do 100 Kč (základní 60min vstup pro dospělého; delší vstup stojí více)"},"place":"Městské lázně Zlín / STEZA, Hradská 888","links":["https://www.stezazlin.cz/lazne-zlin","https://www.stezazlin.cz/ceniky"],"note":"Krytý 50m a 25m bazén. Veřejný vstup 60 min 100 Kč; 90 min 130 Kč (dle ceníku 2026). Výuka plavání dospělých 60 min 220 Kč. U této lekce jde o skupinovou výuku, základní řádek je volné plavání.","status":"OVĚŘENO – VEŘEJNÝ VSTUP","verified":true,"toVerify":[],"photo":null},{"id":28,"name":"Aqua Aerobic","nameInExcel":"Aqua Aerobic","goals":["kondice","zabava"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["dynamika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Bavit se a užívat si pohyb","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (lekce cca 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Dynamický a energický pohyb","price":"OVĚŘIT – veřejný ceník nalezen pro starší běh 2026, aktuální sazba není potvrzena"},"place":"STEZA Zlín – bazénové prostory","links":["https://www.stezazlin.cz/","https://www.stezazlin.cz/ceniky"],"note":"Na stránce STEZA je Aqua Aerobic uveden; starší nabídka 1Q/2026 měla 1 500 Kč za 11 lekcí, ale to není bezpečně aktuální cena pro nový běh.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":29,"name":"Atletika a běh","nameInExcel":"Atletika a běh","goals":["kondice","rozvoj"],"season":"all","env":"outdoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["vytrvalost","dynamika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Posouvat své sportovní schopnosti","season":"Celoročně","env":"Venku, na čerstvém vzduchu","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle vlastního tréninku)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – intenzitu lze přizpůsobit tempu","moves":"Vytrvalostní pohyb; Dynamický a energický pohyb","price":"OVĚŘIT – veřejné využití stadionu je uvedeno, ale aktuální poplatek/podmínky vstupu nejsou jednoznačné"},"place":"Stadion mládeže Zlín, Hradská 854","links":["https://www.stezazlin.cz/stadion-mladeze-zlin"],"note":"Veřejné hodiny pro běžecký ovál jsou uvedeny; délka aktivity je individuální. Q5 proto není pevná lekce. Cena/registrace na veřejný vstup ověřit.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":30,"name":"Sportovní lezení na laně","nameInExcel":"Sportovní lezení na laně","goals":["novinka","sila"],"season":"all","env":"both","form":"pair","duration":["90"],"minLevel":1,"equipment":1,"intensity":"high","moves":["adrenalin","sila"],"price":null,"altForms":[],"text":{"goals":"Zažít něco nového, netradičního nebo trochu adrenalinu; Posílit tělo a získat svaly","season":"Celoročně","env":"Obojí – vnitřní stěna a venkovní boulder","form":"Ve dvojici","duration":"60–90 minut (úvodní kurz cca 90 min)","level":"Jsem úplný začátečník","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Vysokou – intenzivní trénink","moves":"Dobrodružné a adrenalinové aktivity; Silový pohyb","price":"OVĚŘIT – vstup + kompletní půjčení vybavení se liší podle studenta/dospělého (orientačně 235–365 Kč)"},"place":"Vertikon – Singing Rock, K Pasekám 7001, Zlín","links":["https://www.vertikon.cz/kurzy/","https://www.vertikon.cz/cenik/"],"note":"Vertikon má kurzy pro začátečníky a půjčovnu. Na lanové lezení je potřeba partner/jištění. Cena celého vybavení a vstupu závisí na kategorii návštěvníka.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":["Q10 cena: OVĚŘIT – vstup + kompletní půjčení vybavení se liší podle studenta/dospělého (orientačně 235–365 Kč)"],"photo":null},{"id":31,"name":"Bouldering","nameInExcel":"Bouldering","goals":["novinka","sila"],"season":"all","env":"both","form":"solo","duration":["60","90"],"minLevel":1,"equipment":1,"intensity":"high","moves":["adrenalin","sila"],"price":[201,300],"altForms":[],"text":{"goals":"Zažít něco nového, netradičního nebo trochu adrenalinu; Posílit tělo a získat svaly","season":"Celoročně","env":"Obojí – vnitřní a venkovní sezónní boulder","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle délky návštěvy)","level":"Jsem úplný začátečník – začátečník může zkusit nízké bouldery, techniku je vhodné konzultovat","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Vysokou – intenzivní trénink","moves":"Dobrodružné a adrenalinové aktivity; Silový pohyb","price":"201–300 Kč (vstup + půjčení lezeček; závisí na studentské/dospělé sazbě)"},"place":"Vertikon – Singing Rock, K Pasekám 7001, Zlín","links":["https://www.vertikon.cz/venkovni-boulder/","https://www.vertikon.cz/cenik/"],"note":"Vstup zahrnuje lezecké prostory; lezečky lze půjčit. Délka návštěvy je individuální. Cena závisí na věku a čase vstupu.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":32,"name":"Golf","nameInExcel":"Golf","goals":["rozvoj"],"season":"all","env":"both","form":"solo","duration":["60"],"minLevel":1,"equipment":1,"intensity":"low","moves":["presnost"],"price":[200,200],"altForms":[],"text":{"goals":"Aktivity zaměřené na přesnost a soustředění; Zlepšovat sportovní schopnosti","season":"Celoročně","env":"Obojí – indoor a venkovní hřiště","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut (rezervace/trénink cca 60 min)","level":"Jsem úplný začátečník – pro nováčky je k dispozici golfová akademie/tréninkové plochy","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Nízkou – klidnější technická aktivita","moves":"Aktivity zaměřené na přesnost a soustředění","price":"101–200 Kč (indoor golf 200 Kč/h; půjčení hole/setu může cenu navýšit)"},"place":"Golf Club Lázně Kostelec, Zlín-Kostelec","links":["https://www.golfzlin.cz/hriste/oteviraci-doba","https://www.golfzlin.cz/hriste/cenik-hriste","https://www.golfzlin.cz/hriste/cenik-ostatni-sluzby"],"note":"Venkovní hřiště sezónně; indoor golf celoročně. Základní indoor cena 200 Kč/h; zapůjčení hole 50 Kč nebo setu 200 Kč. Vstup na celé hřiště je výrazně dražší.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":33,"name":"Bowling","nameInExcel":"Bowling","goals":["zabava","lide"],"season":"all","env":"indoor","form":"group","duration":["60"],"minLevel":1,"equipment":1,"intensity":"low","moves":["presnost"],"price":[230,340],"altForms":[],"text":{"goals":"Bavit se a užívat si pohyb; Poznat nové lidi a sportovat s ostatními","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut (rezervace dráhy 60 min)","level":"Jsem úplný začátečník","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Nízkou – klidnější rekreační aktivita","moves":"Aktivity zaměřené na přesnost a soustředění","price":"230–340 Kč/osoba za 1 hodinu při minimálně 1 hráči (dráha 230–340 Kč/h ÷ 1); při více hráčích se cena na osobu poměrně snižuje."},"place":"Bowling Pizza Komín, Okružní 5290, Zlín","links":["https://www.bowlingpizza.cz/"],"note":"Čtyři dráhy, bowlingová obuv zapůjčena zdarma. Cena je za dráhu/hodinu, ne za osobu; rozdělit počtem hráčů.","status":"OVĚŘENO – CENA ZA DRÁHU","verified":true,"toVerify":["Q10 cena: VARIABILNÍ – 230–340 Kč za dráhu/hodinu; závisí na počtu hráčů"],"photo":null},{"id":34,"name":"Fotbal","nameInExcel":"Futbal","goals":["kondice","lide"],"season":"all","env":"outdoor","form":"team","duration":["60","90"],"minLevel":1,"equipment":null,"intensity":"high","moves":["mic","vytrvalost"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Poznat nové lidi a sportovat s ostatními","season":"Celoročně","env":"Venku, na čerstvém vzduchu","form":"Ve větším týmu, kde spolupracuji s ostatními","duration":"30–60 minut nebo 60–90 minut (podle tréninku/zápasu)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"OVĚŘIT – klubové vybavení a požadavky na kopačky je nutné zjistit","intensity":"Vysokou – intenzivní trénink","moves":"Hry s míčem a týmové sporty; Vytrvalostní pohyb","price":"OVĚŘIT – členské/poplatkové podmínky pro dospělé nejsou v použitém zdroji doloženy"},"place":"FC Zlín; městské fotbalové areály STEZA","links":["https://www.fczlin.com/","https://www.stezazlin.cz/"],"note":"Ve Zlíně existuje klubová a soutěžní nabídka, ale není potvrzen otevřený jednorázový trénink pro dospělého úplného začátečníka.","status":"OVĚŘIT – DOSTUPNOST PRO DOSPĚLÉ","verified":false,"toVerify":[],"photo":null},{"id":35,"name":"Basketbal","nameInExcel":"Basketbal","goals":["kondice","lide"],"season":"all","env":"indoor","form":"team","duration":["60","90"],"minLevel":1,"equipment":null,"intensity":"high","moves":["mic","dynamika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Poznat nové lidi a sportovat s ostatními","season":"Celoročně","env":"V interiéru","form":"Ve větším týmu, kde spolupracuji s ostatními","duration":"30–60 minut nebo 60–90 minut (podle tréninku/zápasu)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"OVĚŘIT – vlastní obuv/vybavení a klubové zapůjčení není doloženo","intensity":"Vysokou – intenzivní trénink","moves":"Hry s míčem a týmové sporty; Dynamický a energický pohyb","price":"OVĚŘIT – cena/členství pro dospělého není potvrzeno"},"place":"SKB Zlín; Sportovní hala ZELENÉ","links":["https://www.skbzlin.cz/","https://www.stezazlin.cz/index.php/hala-zelene"],"note":"Klubová nabídka a hala jsou v Zlíně. Aktuálně nalezený nábor SKB byl zaměřen na děti 6–13 let; dospělý vstup ověřit.","status":"OVĚŘIT – DOSTUPNOST PRO DOSPĚLÉ","verified":false,"toVerify":[],"photo":null},{"id":36,"name":"Volejbal","nameInExcel":"Volejbal","goals":["kondice","lide"],"season":"all","env":"indoor","form":"team","duration":["60","90"],"minLevel":1,"equipment":null,"intensity":"high","moves":["mic","dynamika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Poznat nové lidi a sportovat s ostatními","season":"Celoročně","env":"V interiéru","form":"Ve větším týmu, kde spolupracuji s ostatními","duration":"30–60 minut nebo 60–90 minut (podle tréninku/zápasu)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"OVĚŘIT – vybavení a zapůjčení míče pro nováčky ověřit","intensity":"Vysokou – intenzivní trénink","moves":"Hry s míčem a týmové sporty; Dynamický a energický pohyb","price":"OVĚŘIT – cena/členství pro rekreačního dospělého není potvrzeno"},"place":"VSC Fatra Zlín; Sportovní hala DATART","links":["https://vscfatrazlin.cz/","https://www.stezazlin.cz/index.php/sportovni-hala-datart"],"note":"Místní volejbalový klub a hala jsou potvrzeny, ale přijetí dospělých rekreačních začátečníků a jednorázové vstupy nejsou ověřeny.","status":"OVĚŘIT – DOSTUPNOST PRO DOSPĚLÉ","verified":false,"toVerify":[],"photo":null},{"id":37,"name":"Baseball","nameInExcel":"Baseball","goals":["kondice","rozvoj"],"season":"all","env":"outdoor","form":"team","duration":["60","90"],"minLevel":1,"equipment":1,"intensity":"high","moves":["mic","technika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Zlepšovat sportovní schopnosti","season":"Celoročně","env":"Venku, na čerstvém vzduchu","form":"Ve větším týmu, kde spolupracuji s ostatními","duration":"30–60 minut nebo 60–90 minut (podle tréninku/zápasu)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Vysokou – intenzivní trénink","moves":"Hry s míčem a týmové sporty; Technika a koordinace","price":"OVĚŘIT – cena pro dospělého není doložena"},"place":"Baseball Club Cobblers Zlín; Stadion mládeže","links":["https://cobblers-zlin.weebly.com/"],"note":"Klub uvádí nábor dětí a zapůjčení holí, rukavic a míčů novým dětským hráčům. Dospělou dostupnost ověřit – pro cílovou skupinu webu nemusí být vhodné.","status":"OVĚŘIT – DOSTUPNOST PRO DOSPĚLÉ","verified":false,"toVerify":[],"photo":null},{"id":38,"name":"Rugby","nameInExcel":"Rugby","goals":["kondice","lide"],"season":"all","env":"outdoor","form":"team","duration":["90"],"minLevel":1,"equipment":2,"intensity":"high","moves":["mic","dynamika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Poznat nové lidi a sportovat s ostatními","season":"Celoročně","env":"Venku, na čerstvém vzduchu","form":"Ve větším týmu, kde spolupracuji s ostatními","duration":"60–90 minut (trénink cca 90 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Nevadí mi ani sporty, které vyžadují vlastní speciální vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Hry s míčem a týmové sporty; Dynamický a energický pohyb","price":"OVĚŘIT – klubové příspěvky a vybavení nejsou veřejně doloženy"},"place":"Rugby Club Zlín, Hradská 854","links":["https://rugbyzlin.cz/"],"note":"Veřejně uvedené tréninky mužů a dospělé/ženské skupiny. Délka z rozpisu cca 90 min; přijímání dospělých nováčků, vybavení a poplatky ověřit.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":39,"name":"Házená","nameInExcel":"Házená","goals":["kondice","lide"],"season":"all","env":"indoor","form":"team","duration":["60","90"],"minLevel":1,"equipment":0,"intensity":"high","moves":["mic","dynamika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Poznat nové lidi a sportovat s ostatními","season":"Celoročně","env":"V interiéru","form":"Ve větším týmu, kde spolupracuji s ostatními","duration":"30–60 minut nebo 60–90 minut (podle tréninku/zápasu)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Hry s míčem a týmové sporty; Dynamický a energický pohyb","price":"OVĚŘIT – klubové příspěvky pro dospělé nejsou doloženy"},"place":"Handball Club Zlín; Sportovní hala DATART","links":["https://www.hazenazlin.cz/","https://www.stezazlin.cz/index.php/sportovni-hala-datart"],"note":"Místní klub a hala jsou doloženy, ale veřejná rekreační lekce pro dospělé začátečníky není potvrzena.","status":"OVĚŘIT – DOSTUPNOST PRO DOSPĚLÉ","verified":false,"toVerify":[],"photo":null},{"id":40,"name":"Orientační běh","nameInExcel":"Orientační běh","goals":["kondice","novinka"],"season":"all","env":"outdoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":2,"intensity":"mid","moves":["vytrvalost","adrenalin"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Zažít něco nového, netradičního nebo trochu adrenalinu","season":"Celoročně","env":"Venku, na čerstvém vzduchu","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle délky tratě a tempa)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Nevadí mi ani sporty, které vyžadují vlastní speciální vybavení","intensity":"Střední – intenzitu lze přizpůsobit tempu","moves":"Vytrvalostní pohyb; Dobrodružné a adrenalinové aktivity","price":"OVĚŘIT – startovné/členství se liší podle závodu a klubu"},"place":"SKOB Zlín","links":["https://www.skob-zlin.cz/"],"note":"Sport lze absolvovat individuálně i v rámci závodů. Místní klub má činnost v Zlíně, ale vhodnost pro dospělého začátečníka, zapůjčení mapy/kompasu a cenu je nutné potvrdit.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":41,"name":"Sportovní gymnastika","nameInExcel":"Sportovní gymnastika","goals":["flex","sila"],"season":"all","env":"indoor","form":"group","duration":["60","90"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["technika","sila"],"price":null,"altForms":[],"text":{"goals":"Zlepšit flexibilitu a koordinaci; Posílit tělo a získat svaly","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut nebo 60–90 minut (podle lekce)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – chci se zapotit, ale nevyčerpat","moves":"Technika a koordinace; Silový pohyb","price":"OVĚŘIT – kurzovné je zveřejněno jako semestrální, cena za jednu aktivitu není vypočtena"},"place":"Gymnastika Zlín, Nábřeží 3754","links":["https://gymnastikazlin.cz/"],"note":"Pozor: pro dospělé je doložena kondiční gymnastika 16+, nikoli nutně soutěžní sportovní gymnastika. Kurzové sazby a délku lekce je třeba ověřit.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":42,"name":"Parkour","nameInExcel":"Parkour","goals":["novinka","kondice"],"season":"all","env":"indoor","form":"group","duration":["60","90"],"minLevel":1,"equipment":0,"intensity":"high","moves":["adrenalin","technika"],"price":null,"altForms":[],"text":{"goals":"Zažít něco nového, netradičního nebo trochu adrenalinu; Zlepšit kondici a vytrvalost","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut nebo 60–90 minut (podle lekce)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Dobrodružné a adrenalinové aktivity; Technika a koordinace","price":"OVĚŘIT – veřejný ceník uvádí kurzovné, nikoli srovnatelnou jednorázovou cenu"},"place":"Gymnastika Zlín, Nábřeží 3754","links":["https://gymnastikazlin.cz/"],"note":"V Zlíně jsou parkourové kurzy a tréninkové zázemí, ale některé skupiny jsou pro děti/mládež. Vhodnost pro dospělého uživatele ověřit.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":43,"name":"Judo","nameInExcel":"Judo","goals":["kondice","flex","sila"],"season":"all","env":"indoor","form":"group","duration":["60","90"],"minLevel":1,"equipment":2,"intensity":"high","moves":["boj","technika"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Zlepšit koordinaci a sílu","season":"Celoročně","env":"V interiéru","form":"V menší skupině nebo na skupinových lekcích","duration":"30–60 minut nebo 60–90 minut (podle tréninku)","level":"Jsem úplný začátečník – klub uvádí skupiny různých úrovní; dospělou skupinu potvrdit","equipment":"Nevadí mi ani sporty, které vyžadují vlastní speciální vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Bojové sporty a sebeobrana; Technika a koordinace","price":"OVĚŘIT – členský poplatek a možnost zapůjčení kimona nejsou potvrzeny"},"place":"Judo Klub Zlín, Tělocvična Zálešná","links":["https://www.judoklubzlin.cz/","https://www.stezazlin.cz/telocvicna-zalesna-judo"],"note":"Klub uvádí tréninky pro různé věkové a výkonnostní skupiny. Dospělá začátečnická skupina, poplatek a zapůjčení judogi ověřit.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":44,"name":"Beach volejbal","nameInExcel":"Beach volejbal","goals":["zabava","lide"],"season":"summer","env":"outdoor","form":"pair","duration":["60"],"minLevel":1,"equipment":1,"intensity":"high","moves":["mic","dynamika"],"price":[180,200],"altForms":[],"text":{"goals":"Bavit se a užívat si pohyb; Poznat nové lidi a sportovat s ostatními","season":"Především v létě","env":"Venku, na čerstvém vzduchu","form":"Ve dvojici","duration":"30–60 minut (rezervace kurtu 60 min)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Vysokou – intenzivní trénink","moves":"Hry s míčem a týmové sporty; Dynamický a energický pohyb","price":"180–200 Kč/osoba za 1 hodinu při minimálně 2 hráčích (kurt 360–400 Kč/h ÷ 2); zapůjčení míče 40 Kč/h navíc."},"place":"Beachvolejbalové kurty Zelené, ul. Broučkova, Zlín","links":["https://www.stezazlin.cz/beachvolejbalove-kurty-zelene"],"note":"3 venkovní písečné kurty, provoz květen–září 9:00–21:30. Kapacita max. 6 osob/kurt; pronájem kurtu, ne jednotlivý vstup.","status":"OVĚŘENO – CENA ZA KURT","verified":true,"toVerify":["Q6 úroveň: Jsem úplný začátečník – rekreační hra možná; organizovaný kurz začátečníků ověřit","Q10 cena: VARIABILNÍ – kurt 360–400 Kč/h + míč 40 Kč/h; cena na osobu závisí na 2–6 hráčích"],"photo":null},{"id":45,"name":"Venkovní plavání","nameInExcel":"Venkovní plavání","goals":["kondice","relax"],"season":"summer","env":"outdoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":0,"intensity":"mid","moves":["vytrvalost"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Odpočinout si a odreagovat se","season":"Především v létě","env":"Venku, na čerstvém vzduchu","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle délky pobytu)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Preferuji sporty bez speciálního vybavení","intensity":"Střední – tempo si určuje plavec","moves":"Vytrvalostní pohyb","price":"OVĚŘIT – aktuální ceník letní sezóny 2026/2027 není v použitých zdrojích spolehlivě potvrzen"},"place":"Koupaliště Panorama; Koupaliště Zelené, Zlín","links":["https://www.stezazlin.cz/koupaliste-panorama","https://www.stezazlin.cz/koupaliste-zelene"],"note":"Jde o veřejná venkovní koupaliště. Vstupní ceny a délka pobytu se liší podle sezónního ceníku; samostatné plavání není výuka plavání.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":46,"name":"Inline bruslení","nameInExcel":"Inline korčuľovanie","goals":["kondice","flex"],"season":"summer","env":"outdoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":2,"intensity":"mid","moves":["technika","vytrvalost"],"price":null,"altForms":[],"text":{"goals":"Zlepšit kondici a vytrvalost; Zlepšit flexibilitu a koordinaci","season":"Především v létě","env":"Venku, na čerstvém vzduchu","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle délky jízdy)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Nevadí mi ani sporty, které vyžadují vlastní speciální vybavení","intensity":"Střední – intenzitu lze přizpůsobit tempu","moves":"Technika a koordinace; Vytrvalostní pohyb","price":"OVĚŘIT – podmínky a případné vstupné pro inline provoz CCM nejsou potvrzeny"},"place":"CCM Aréna Zlín / STEZA","links":["https://www.stezazlin.cz/index.php/ccm-arena"],"note":"STEZA uvádí využití CCM arény pro inline v období mimo ledovou sezónu. Konkrétní časy, veřejný režim a cenu je nutné ověřit; vlastní brusle a chrániče.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":47,"name":"Veřejné bruslení na ledě","nameInExcel":"Verejné korčuľovanie na ľade","goals":["zabava","flex"],"season":"winter","env":"indoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":2,"intensity":"mid","moves":["technika","vytrvalost"],"price":[100,100],"altForms":[],"text":{"goals":"Bavit se a užívat si pohyb; Zlepšit flexibilitu a koordinaci","season":"Především v zimě","env":"V interiéru","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle rozpisu veřejného bruslení)","level":"Jsem úplný začátečník – veřejné bruslení není výuka; samostatná jistota na ledě je potřeba","equipment":"Nevadí mi ani sporty, které vyžadují vlastní speciální vybavení","intensity":"Střední – rekreační tempo","moves":"Technika a koordinace; Vytrvalostní pohyb","price":"Do 100 Kč (jednotné vstupné 100 Kč; bez půjčovného bruslí)"},"place":"CCM Aréna Zlín / STEZA, Březnická 5513","links":["https://www.stezazlin.cz/brusleni"],"note":"Veřejné bruslení září–březen, jednotné vstupné 100 Kč. Stránka uvádí půjčení chodítek, nikoli půjčení bruslí; vlastní brusle nutné.","status":"OVĚŘENO – VSTUPNÉ","verified":true,"toVerify":[],"photo":null},{"id":48,"name":"Sjezdové lyžování","nameInExcel":"Zjazdové lyžovanie","goals":["novinka","flex"],"season":"winter","env":"outdoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":1,"intensity":"high","moves":["adrenalin","technika"],"price":null,"altForms":[],"text":{"goals":"Zažít něco nového, netradičního nebo trochu adrenalinu; Zlepšit flexibilitu a koordinaci","season":"Především v zimě","env":"Venku, na čerstvém vzduchu","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle délky skipasu/lekce)","level":"Jsem úplný začátečník","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Vysokou – intenzivní trénink","moves":"Dobrodružné a adrenalinové aktivity; Technika a koordinace","price":"OVĚŘIT – cena skipasu, lekce a půjčovného závisí na produktu a sezóně"},"place":"Svah Zlín, nám. T. G. Masaryka 5144","links":["https://www.svahzlin.cz/vyuka/","https://www.svahzlin.cz/"],"note":"Výuka pro děti i dospělé od prvních kroků po samostatnou jízdu, včetně pokročilých. Půjčovna a servis jsou k dispozici; aktuální sezónní ceník nutno zkontrolovat.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":49,"name":"Snowboarding","nameInExcel":"Snowboarding","goals":["novinka","flex"],"season":"winter","env":"outdoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":1,"intensity":"high","moves":["adrenalin","technika"],"price":null,"altForms":[],"text":{"goals":"Zažít něco nového, netradičního nebo trochu adrenalinu; Zlepšit flexibilitu a koordinaci","season":"Především v zimě","env":"Venku, na čerstvém vzduchu","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle délky skipasu/lekce)","level":"Jsem úplný začátečník","equipment":"Nevadí mi vybavení, které si můžu zapůjčit na místě","intensity":"Vysokou – intenzivní trénink","moves":"Dobrodružné a adrenalinové aktivity; Technika a koordinace","price":"OVĚŘIT – cena výuky, skipasu a půjčovného závisí na produktu a sezóně"},"place":"Svah Zlín, nám. T. G. Masaryka 5144","links":["https://www.svahzlin.cz/vyuka/","https://www.svahzlin.cz/"],"note":"Svah nabízí snowboardovou výuku pro začátečníky i pokročilé a půjčovnu. Cenu ověřit v aktuálním zimním ceníku.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null},{"id":50,"name":"Bike Park / MTB","nameInExcel":"Bike Park / MTB","goals":["novinka","kondice"],"season":"summer","env":"outdoor","form":"solo","duration":["60","90"],"minLevel":1,"equipment":2,"intensity":"high","moves":["adrenalin","technika"],"price":null,"altForms":[],"text":{"goals":"Zažít něco nového, netradičního nebo trochu adrenalinu; Zlepšit kondici a vytrvalost","season":"Především v létě","env":"Venku, na čerstvém vzduchu","form":"Sám/sama, bez dalších spoluhráčů","duration":"30–60 minut nebo 60–90 minut (podle počtu jízd a tempa)","level":"Jsem úplný začátečník (vhodnost konkrétní lekce/skupiny si před návštěvou ověřit).","equipment":"Nevadí mi ani sporty, které vyžadují vlastní speciální vybavení","intensity":"Vysokou – intenzivní trénink","moves":"Dobrodružné a adrenalinové aktivity; Technika a koordinace","price":"OVĚŘIT – aktuální cena letní atrakce není v textovém ceníku spolehlivě dostupná"},"place":"Svah Zlín – letní bike park, nám. T. G. Masaryka 5144","links":["https://www.svahzlin.cz/letni-atrakce/"],"note":"Letní bike dráha cca 330 m; provozní dny a časy jsou sezónní. Vlastní MTB a helma; dostupnost půjčovny kol nebyla potvrzena.","status":"ČÁSTEČNĚ OVĚŘENO","verified":false,"toVerify":[],"photo":null}],"dataIssues":["32 Golf: hodnota v Q1 nepatří mezi možnosti otázky 1: „Aktivity zaměřené na přesnost a soustředění“","43 Judo: Q1 má víc než 2 cíle (Zlepšit kondici a vytrvalost; Zlepšit koordinaci a sílu)"]};</script>
+<script>
+/* TRYSPORT ZLÍN – přesné znění dotazníku (10 otázek, 5 kroků po 2 otázkách).
+   Kódy odpovědí (value) používá algoritmus i statistiky. Text needitujte bez úpravy kódu. */
+(function (root) {
+  const QUESTIONS = [
+    { id: 'q1', step: 1, multi: 2, title: 'Co od sportu očekáváš?', hint: 'Vyber maximálně 2 odpovědi.', options: [
+      ['kondice', 'Chci zlepšit svou kondici a vytrvalost.'],
+      ['sila', 'Chci posílit tělo a získat svaly.'],
+      ['flex', 'Chci zlepšit flexibilitu a koordinaci.'],
+      ['relax', 'Chci si odpočinout a odreagovat se.'],
+      ['zabava', 'Chci se hlavně bavit a užívat si pohyb.'],
+      ['lide', 'Chci poznat nové lidi a sportovat s ostatními.'],
+      ['novinka', 'Chci zažít něco nového, netradičního nebo trochu adrenalinu.'],
+      ['rozvoj', 'Chci se zdokonalovat a posouvat své sportovní schopnosti.']] },
+    { id: 'q2', step: 1, title: 'V jakém období chceš sportovat?', options: [
+      ['all', 'Celoročně, bez ohledu na roční období.'],
+      ['summer', 'Především v létě.'],
+      ['winter', 'Především v zimě.']] },
+    { id: 'q3', step: 2, title: 'Kde bys nejraději sportoval/a?', options: [
+      ['indoor', 'V interiéru (fitness centrum, sportovní hala, studio).'],
+      ['outdoor', 'Venku, na čerstvém vzduchu.'],
+      ['none', 'Nemám preferenci.']] },
+    { id: 'q4', step: 2, title: 'Jakým způsobem nejraději sportuješ?', options: [
+      ['solo', 'Sám/sama, bez dalších spoluhráčů.'],
+      ['pair', 'Ve dvojici (například s kamarádem/kamarádkou nebo partnerem).'],
+      ['group', 'V menší skupině nebo na skupinových lekcích.'],
+      ['team', 'Ve větším týmu, kde spolupracuji s ostatními.'],
+      ['none', 'Nemám preferenci, vyhovuje mi individuální i kolektivní sportování.']] },
+    { id: 'q5', step: 3, title: 'Kolik času můžeš obvykle věnovat jedné sportovní aktivitě během dne?', options: [
+      ['30', 'Maximálně 30 minut.'],
+      ['60', '30–60 minut.'],
+      ['90', '60–90 minut.'],
+      ['90plus', 'Více než 90 minut.'],
+      ['none', 'Čas pro mě není rozhodující.']] },
+    { id: 'q6', step: 3, title: 'Jaké máš dosavadní zkušenosti se sportem?', options: [
+      ['1', 'Jsem úplný začátečník.'],
+      ['2', 'Některé sporty jsem už vyzkoušel/a.'],
+      ['3', 'Sportuji pravidelně a znám základy.'],
+      ['4', 'Mám pokročilé zkušenosti.'],
+      ['5', 'Sportuji závodně nebo profesionálně.']] },
+    { id: 'q7', step: 4, title: 'Jaké speciální sportovní vybavení jsi ochoten/ochotna používat?', options: [
+      ['0', 'Preferuji sporty bez speciálního vybavení.'],
+      ['1', 'Nevadí mi vybavení, které si můžu zapůjčit na místě.'],
+      ['2', 'Nevadí mi ani sporty, které vyžadují vlastní speciální vybavení.']] },
+    { id: 'q8', step: 4, title: 'Jakou intenzitu pohybu preferuješ?', options: [
+      ['low', 'Nízkou – chci se hlavně protáhnout a příliš se nezadýchat.'],
+      ['mid', 'Střední – chci se zapotit, ale nechci se úplně vyčerpat.'],
+      ['high', 'Vysokou – mám rád/a intenzivní tréninky a výzvy.'],
+      ['none', 'Nemám žádnou preferenci.']] },
+    { id: 'q9', step: 5, multi: 2, title: 'Jaký typ pohybu ti nejvíce vyhovuje?', hint: 'Vyber maximálně 2 odpovědi.', options: [
+      ['klid', 'Klidný a relaxační pohyb.'],
+      ['dynamika', 'Dynamický a energický pohyb.'],
+      ['sila', 'Silový pohyb.'],
+      ['tanec', 'Tanec a rytmus.'],
+      ['technika', 'Technika a koordinace.'],
+      ['vytrvalost', 'Vytrvalostní pohyb.'],
+      ['adrenalin', 'Dobrodružné a adrenalinové aktivity.'],
+      ['mic', 'Hry s míčem a týmové sporty.'],
+      ['boj', 'Bojové sporty a sebeobrana.'],
+      ['presnost', 'Aktivity zaměřené na přesnost a soustředění.'],
+      ['none', 'Nemám preferenci, rád/a objevuji nové druhy pohybu.']] },
+    { id: 'q10', step: 5, title: 'Kolik chceš investovat do jedné sportovní aktivity?', options: [
+      ['0', 'Ideálně zdarma.'],
+      ['100', 'Do 100 Kč.'],
+      ['200', '101–200 Kč.'],
+      ['300', '201–300 Kč.'],
+      ['300plus', 'Více než 300 Kč.'],
+      ['none', 'Cena pro mě není rozhodující.']] }
+  ];
+  QUESTIONS.forEach(q => { q.options = q.options.map(([value, label]) => ({ value, label })); });
+  const STEPS = 5;
+  const label = (qid, value) => {
+    const q = QUESTIONS.find(x => x.id === qid);
+    const o = q && q.options.find(x => x.value === value);
+    return o ? o.label : value;
+  };
+  const api = { QUESTIONS, STEPS, label };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.TSQuestions = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* TRYSPORT ZLÍN – doporučovací algoritmus.
+
+   Princip: každá z 10 otázek je jedno kritérium s vlastní vahou (WEIGHTS).
+   Každé kritérium dá shodu 0 až 1. Výsledné % = součet (shoda × váha) / součet vah
+   POUZE těch kritérií, která šlo porovnat.
+
+   Kritérium se do jmenovatele NEPOČÍTÁ, když:
+   – uživatel zvolil neutrální odpověď („Nemám preferenci“, „Čas není rozhodující“,
+     „Cena pro mě není rozhodující“) → není to nesoulad, jen to nehodnotíme;
+   – údaj v databázi chybí nebo je „OVĚŘIT“ → nevymýšlíme ho a sport upozorní na omezené porovnání.
+
+   Pravidla pro jednotlivé otázky (shoda):
+   Q1, Q9  počet společných odpovědí / počet odpovědí uživatele (1 ze 2 = 0,5)
+   Q2      celoroční sport vyhovuje komukoli; sezónní sport jen té sezóně; kdo chce celoročně, sezónní sport = 0
+   Q3      „obojí mi vyhovuje“ = shoda s každým prostředím; sport „obojí“ vyhovuje interiéru i venku
+   Q4      shoda hlavní formy z databáze nebo doložené alternativní formy (např. výuka plavání)
+   Q5      shoda, pokud se časový interval sportu překrývá s volbou uživatele
+   Q6      shoda, pokud uživatel má alespoň nejnižší úroveň, pro kterou je ve Zlíně nabídka
+   Q7      sport bez vybavení < zapůjčení < vlastní vybavení; shoda, pokud nároky sportu ≤ ochota uživatele
+   Q8      stejná intenzita = 1, sousední = 0,5, opačná = 0
+   Q10     celé cenové rozpětí v rozpočtu = 1, jen část rozpětí = 0,5, nad rozpočtem = 0;
+           levnější sport není horší; neznámá cena = neporovnáno
+*/
+(function (root) {
+  const WEIGHTS = { q1: 3, q2: 3, q3: 3, q4: 3, q5: 2, q6: 2, q7: 2, q8: 1, q9: 1, q10: 2 };
+  const NEUTRAL = 'none';
+  const BUDGET = { '0': 0, '100': 100, '200': 200, '300': 300, '300plus': Infinity };
+  const INTENSITY = { low: 0, mid: 1, high: 2 };
+  const LABELS = {
+    q1: 'cíl sportování', q2: 'roční období', q3: 'prostředí', q4: 'forma sportování', q5: 'délka aktivity',
+    q6: 'tvoje zkušenosti', q7: 'vybavení', q8: 'intenzita', q9: 'typ pohybu', q10: 'cena'
+  };
+
+  function arr(v) { return Array.isArray(v) ? v : (v == null || v === '' ? [] : [v]); }
+
+  function overlap(user, sport) {
+    const u = arr(user);
+    if (!u.length) return null;
+    return u.filter(x => sport.includes(x)).length / u.length;
+  }
+
+  // Vrací {score 0..1 | null (neporovnáno), reason, missing (true = chybí data)}
+  const RULES = {
+    q1: (a, s) => s.goals.length ? { score: overlap(a, s.goals) } : { score: null, missing: true },
+    q2: (a, s) => {
+      if (a === 'all') return { score: s.season === 'all' ? 1 : 0 };
+      if (s.season === 'all') return { score: 0.5 };
+      return { score: a === s.season ? 1 : 0 };
+    },
+    q3: (a, s) => {
+      if (a === NEUTRAL) return { score: null };
+      if (s.env === 'both') return { score: 1 };
+      return { score: a === s.env ? 1 : 0 };
+    },
+    q4: (a, s) => {
+      if (a === NEUTRAL) return { score: null };
+      if (a === s.form) return { score: 1 };
+      const alt = (s.altForms || []).find(f => f.form === a);
+      return alt ? { score: 1, altForm: alt } : { score: 0 };
+    },
+    q5: (a, s, ctx) => {
+      if (a === NEUTRAL) return { score: null };
+      const d = ctx.altForm && ctx.altForm.duration ? ctx.altForm.duration : s.duration;
+      if (!d.length) return { score: null, missing: true };
+      if (a === '90plus') return { score: d.includes('90') ? 1 : d.includes('60') ? 0.5 : 0 };
+      return { score: d.includes(a) ? 1 : 0 };
+    },
+    q6: (a, s) => (s.minLevel == null ? { score: null, missing: true } : { score: Number(a) >= s.minLevel ? 1 : 0 }),
+    q7: (a, s) => (s.equipment == null ? { score: null, missing: true } : { score: s.equipment <= Number(a) ? 1 : 0 }),
+    q8: (a, s) => {
+      if (a === NEUTRAL) return { score: null };
+      const diff = Math.abs(INTENSITY[a] - INTENSITY[s.intensity]);
+      return { score: diff === 0 ? 1 : diff === 1 ? 0.5 : 0 };
+    },
+    q9: (a, s) => {
+      const u = arr(a);
+      if (!u.length || u.includes(NEUTRAL)) return { score: null };
+      return s.moves.length ? { score: overlap(u, s.moves) } : { score: null, missing: true };
+    },
+    q10: (a, s, ctx) => {
+      if (a === NEUTRAL) return { score: null };
+      const price = ctx.altForm && ctx.altForm.price ? ctx.altForm.price : s.price;
+      if (!price) return { score: null, missing: true };
+      const budget = BUDGET[a];
+      const [min, max] = price;
+      if (max <= budget) return { score: 1 };
+      if (min <= budget) return { score: 0.5 };
+      return { score: 0 };
+    }
+  };
+
+  function scoreSport(answers, sport) {
+    const ctx = {};
+    const detail = {};
+    let num = 0, den = 0;
+    // Q4 první – určí případnou alternativní formu (ovlivní délku a cenu).
+    const order = ['q4', 'q1', 'q2', 'q3', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10'];
+    for (const q of order) {
+      const r = RULES[q](answers[q], sport, ctx);
+      if (q === 'q4' && r.altForm) ctx.altForm = r.altForm;
+      detail[q] = r;
+      // Vždy se počítá všech 10 otázek. Neutrální odpověď vyhovuje všemu, ale má nejmenší váhu.
+      // Chybějící údaj o sportu se počítá jako poloviční shoda.
+      let weight = WEIGHTS[q];
+      if (r.score == null) {
+        r.neutral = !r.missing;
+        weight = r.neutral ? 0.5 : weight;
+        r.score = r.neutral ? 1 : 0.5;
+      }
+      num += r.score * weight; den += weight;
+    }
+    const missing = Object.keys(detail).filter(q => detail[q].missing);
+    const compared = Object.keys(detail);
+    return {
+      id: sport.id,
+      percent: den ? Math.round((num / den) * 100) : 0,
+      raw: den ? num / den : 0,
+      compared: compared.length,
+      matched: compared.filter(q => detail[q].score === 1).length,
+      missing,
+      altForm: ctx.altForm || null,
+      detail
+    };
+  }
+
+  function recommend(answers, sports, n = 3) {
+    // Opačná sezóna se nedoporučí nikdy, i kdyby ostatní odpovědi seděly.
+    const opposite = { winter: 'summer', summer: 'winter' }[answers.q2];
+    const all = sports.filter(s => s.season !== opposite).map(s => scoreSport(answers, s));
+    // Řazení: % shody → víc porovnaných kritérií → ověřený údaj → pořadí v databázi.
+    const byId = Object.fromEntries(sports.map(s => [s.id, s]));
+    // Při stejném procentu má přednost tradičnější sport (od nejběžnějšího).
+    const TRADITION = [27,29,34,36,35,26,25,47,48,39,45,44,46,41,43,33,17,10,49,2,8,40,32,37,38,31,30,28,5,3,7,4,24,22,12,21,20,23,6,50,42,9,11,14,18,16,1,19,13,15];
+    const trad = r => TRADITION.indexOf(r.id);
+    all.sort((a, b) => (b.percent - a.percent) || (trad(a) - trad(b)) || (b.raw - a.raw) || (b.compared - a.compared) ||
+      ((byId[b.id].verified ? 1 : 0) - (byId[a.id].verified ? 1 : 0)) || (a.id - b.id));
+    return { top: all.slice(0, n), all };
+  }
+
+  function reasons(result) {
+    return Object.keys(result.detail)
+      .filter(q => result.detail[q].score === 1 && !result.detail[q].neutral)
+      .map(q => LABELS[q]);
+  }
+
+  // Kontrola odpovědí – vrací seznam chyb (prázdný = v pořádku).
+  function validate(answers, QUESTIONS) {
+    const errors = [];
+    for (const q of QUESTIONS) {
+      const v = answers[q.id];
+      const vals = arr(v);
+      if (!vals.length) { errors.push(q.id + ': chybí odpověď'); continue; }
+      if (q.multi && vals.length > q.multi) errors.push(q.id + ': víc než ' + q.multi + ' odpovědi');
+      if (!q.multi && vals.length !== 1) errors.push(q.id + ': jen jedna odpověď');
+      if (vals.some(x => !q.options.some(o => o.value === x))) errors.push(q.id + ': neplatná odpověď');
+      if (q.multi && vals.includes(NEUTRAL) && vals.length > 1) errors.push(q.id + ': „Nemám preferenci“ nelze kombinovat');
+    }
+    return errors;
+  }
+
+  const api = { recommend, scoreSport, reasons, validate, WEIGHTS, LABELS };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.TSRecommend = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* TRYSPORT ZLÍN – logika webu: navigace, dotazník (5 kroků × 2 otázky), výsledky, měření. */
+{
+  const { QUESTIONS, STEPS, label } = window.TSQuestions;
+  const R = window.TSRecommend;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+  const store = {
+    get(k, area = 'session') { try { return JSON.parse((area === 'local' ? localStorage : sessionStorage).getItem(k)); } catch { return null; } },
+    set(k, v, area = 'session') { try { (area === 'local' ? localStorage : sessionStorage).setItem(k, JSON.stringify(v)); } catch { } },
+    del(k, area = 'session') { try { (area === 'local' ? localStorage : sessionStorage).removeItem(k); } catch { } }
+  };
+
+  let SPORTS = [];
+  const state = {
+    answers: (a => { if (a.q3 === 'both') a.q3 = 'none'; return a; })(store.get('ts_answers') || {}),
+    step: store.get('ts_step') || 1,
+    attempt: store.get('ts_attempt') || null,
+    results: null
+  };
+  const save = () => { store.set('ts_answers', state.answers); store.set('ts_step', state.step); store.set('ts_attempt', state.attempt); };
+
+  /* ---------- Měření (anonymní, odesílá se na server) ---------- */
+  const SESSION = rid(); // jen v paměti, zmizí se zavřením stránky
+  const TEST = /[?&]test=1/.test(location.search) || ['localhost', '127.0.0.1'].includes(location.hostname);
+  let apiOff = !!window.TS_API_OFF;
+  const consent = () => store.get('ts_consent', 'local');
+  function visitorId() {
+    if (consent() !== 'yes') return null;
+    let v = store.get('ts_visitor', 'local');
+    if (!v) { v = rid(); store.set('ts_visitor', v, 'local'); }
+    return v;
+  }
+  function showNotice(text) { const n = $('#notice'); n.textContent = text; n.hidden = false; }
+  async function track(type, payload = {}) {
+    if (apiOff) return;
+    try {
+      const r = await fetch('/api/event', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ type, payload, session: SESSION, visitor: visitorId(), test: TEST })
+      });
+      if (!r.ok) throw new Error(r.status);
+    } catch {
+      apiOff = true;
+      showNotice('Ukázková verze: statistiky se zde neukládají na server. Dotazník i doporučení fungují normálně.');
+    }
+  }
+  if (false) showNotice('Ukázková verze: statistiky se zde neukládají na server. Dotazník i doporučení fungují normálně.');
+  if (TEST && !window.TS_API_OFF) showNotice('Testovací režim – události se ukládají jako testovací data.');
+
+  function openConsent() { $('#consent').classList.add('show'); }
+  $$('[data-consent]').forEach(b => b.addEventListener('click', () => {
+    store.set('ts_consent', b.dataset.consent, 'local');
+    if (b.dataset.consent === 'no') store.del('ts_visitor', 'local');
+    $('#consent').classList.remove('show');
+  }));
+  $$('[data-consent-open]').forEach(b => b.addEventListener('click', openConsent));
+  if (!apiOff && !consent()) setTimeout(openConsent, 800);
+
+  /* ---------- Obrázky sportů (vlastní ilustrace podle typu pohybu) ---------- */
+  const ICONS = {
+    mic: '<circle cx="0" cy="0" r="46"/><path d="M-46 0h92M0-46c-22 18-22 74 0 92M0-46c22 18 22 74 0 92"/>',
+    tanec: '<path d="M-24 34V-30l50-12v60"/><circle cx="-36" cy="36" r="13"/><circle cx="14" cy="22" r="13"/>',
+    adrenalin: '<path d="M-60 40L-18-30 6 8 22-14 60 40Z"/><path d="M-30-10l12-20 10 16"/>',
+    klid: '<path d="M0 44C-40 30-46-6-30-40 0-30 18-6 0 44Z"/><path d="M0 44C40 30 46-6 30-40 0-30-18-6 0 44Z"/>',
+    sila: '<path d="M-50 0h100"/><rect x="-56" y="-26" width="16" height="52" rx="5"/><rect x="40" y="-26" width="16" height="52" rx="5"/><rect x="-38" y="-16" width="10" height="32" rx="4"/><rect x="28" y="-16" width="10" height="32" rx="4"/>',
+    vytrvalost: '<path d="M-60 20c20-30 40-30 60 0s40 30 60 0"/><path d="M-60-12c20-30 40-30 60 0s40 30 60 0"/>',
+    dynamika: '<path d="M10-50L-26 8h26l-10 44 38-60H2z"/>',
+    technika: '<circle r="44"/><path d="M0-44v20M0 24v20M-44 0h20M24 0h20"/><circle r="8"/>',
+    presnost: '<circle r="46"/><circle r="28"/><circle r="10"/>',
+    boj: '<path d="M0-48l40 14v26c0 26-18 44-40 54-22-10-40-28-40-54v-26z"/>',
+    kolo: '<circle cx="-30" cy="16" r="24"/><circle cx="34" cy="16" r="24"/><path d="M-30 16L-6-22h28M2 16L-14-14M34 16L14-30h16"/>',
+    raketa: '<ellipse cx="-10" cy="-16" rx="30" ry="36" transform="rotate(-35 -10 -16)"/><path d="M8 12l34 34"/><circle cx="40" cy="-34" r="8"/>',
+    vlajka: '<path d="M-20 48V-48M-20-46l50 16-50 16"/><path d="M-50 48h70"/>',
+    kuzelky: '<path d="M-6-44c-10 0-12 14-6 22-14 10-14 38-6 66h24c8-28 8-56-6-66 6-8 4-22-6-22z"/><circle cx="34" cy="26" r="20"/>',
+    vlocka: '<path d="M0-48v96M-42-24l84 48M-42 24l84-48M-10-40L0-30 10-40M-10 40L0 30 10 40"/>',
+    trampolina: '<path d="M-56 30h112M-44 30l-8 20M44 30l8 20"/><circle cx="0" cy="-22" r="12"/><path d="M0-10v20M-16 0h32"/>',
+    vlna: '<path d="M-60 0c15-16 30-16 45 0s30 16 45 0 30-16 45 0"/><path d="M-60 26c15-16 30-16 45 0s30 16 45 0 30-16 45 0"/><circle cx="10" cy="-32" r="10"/>',
+    noty: '<path d="M-24 34V-30l50-12v60"/><circle cx="-36" cy="36" r="13"/><circle cx="14" cy="22" r="13"/>'
+  };
+  const BY_NAME = [[/plav|aqua/i, 'vlna'], [/spinning|cycling|bike|mtb/i, 'kolo'], [/tenis|badminton/i, 'raketa'], [/golf/i, 'vlajka'],
+    [/bowling/i, 'kuzelky'], [/lyž|snowboard|brusl/i, 'vlocka'], [/jumping/i, 'trampolina'], [/tanec|dance|zumba|brazuca|swing|styling|beauty/i, 'noty']];
+  const PATTERNS = [
+    '<g fill="#fff" opacity=".12">' + Array.from({ length: 40 }, (_, i) => `<circle cx="${(i % 8) * 44 + 12}" cy="${Math.floor(i / 8) * 44 + 12}" r="4"/>`).join('') + '</g>',
+    '<g stroke="#fff" stroke-width="14" opacity=".08">' + Array.from({ length: 9 }, (_, i) => `<path d="M${i * 50 - 120} 220L${i * 50 + 60} -20"/>`).join('') + '</g>',
+    '<g fill="none" stroke="#fff" stroke-width="10" opacity=".1"><circle cx="300" cy="20" r="60"/><circle cx="300" cy="20" r="100"/><circle cx="300" cy="20" r="140"/></g>',
+    '<g fill="none" stroke="#fff" stroke-width="8" opacity=".1"><path d="M-10 150c40-30 80-30 120 0s80 30 120 0 80-30 120 0"/><path d="M-10 185c40-30 80-30 120 0s80 30 120 0 80-30 120 0"/></g>'
+  ];
+  const PAL = [['#1E6B52', '#3D8F72'], ['#C9446B', '#E57A98'], ['#2B7A68', '#7DB8A0'], ['#B23A60', '#F2A7BB'], ['#174F3E', '#C9446B']];
+  function art(s) {
+    if (s.photo) return `<img src="${esc(s.photo)}" alt="${esc(s.name)}" loading="lazy">`;
+    const [a, b] = PAL[s.id % PAL.length];
+    const named = BY_NAME.find(([re]) => re.test(s.name));
+    const main = named ? named[1] : s.moves[s.id % s.moves.length];
+    const icon = ICONS[main] || ICONS.dynamika;
+    const second = s.moves.find(m => m !== main);
+    const icon2 = second ? ICONS[second] : '';
+    return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrace: ${esc(s.name)}">
+      <defs><linearGradient id="g${s.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+      <rect width="320" height="200" fill="url(#g${s.id})"/>
+      ${PATTERNS[s.id % PATTERNS.length]}
+      <g transform="translate(160 100)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".95">${icon}</g>
+      ${icon2 ? `<g transform="translate(262 158) scale(.42)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".6">${icon2}</g>` : ''}
+    </svg>`;
+  }
+
+  /* ---------- Navigace ---------- */
+  const VIEWS = ['home', 'dotaznik', 'vysledky', 'soukromi'];
+  function route() {
+    const h = location.hash.slice(1);
+    const view = VIEWS.includes(h) ? h : 'home';
+    if (view === 'vysledky' && !state.results) { location.hash = 'dotaznik'; return; }
+    $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+    if (view === 'dotaznik') startQuiz();
+    if (view === 'vysledky') renderResults();
+    if (view === 'home' && h) { const t = document.getElementById(h); if (t) setTimeout(() => t.scrollIntoView(), 0); else scrollTo(0, 0); }
+    else scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+  $('[data-go="home"]').addEventListener('click', e => { e.preventDefault(); history.pushState('', '', location.pathname + location.search); route(); });
+
+  /* ---------- Dotazník ---------- */
+  const valsOf = q => { const v = state.answers[q.id]; return Array.isArray(v) ? v : (v ? [v] : []); };
+
+  function startQuiz() {
+    if (!state.attempt) { state.attempt = rid(); state.step = 1; save(); track('quiz_start', { attempt: state.attempt }); }
+    renderStep(0);
+  }
+
+  function renderStep(dir) {
+    const qs = QUESTIONS.filter(q => q.step === state.step);
+    $('#step-label').textContent = `Krok ${state.step} z ${STEPS}`;
+    $('#step-qs').textContent = `Otázky ${qs.map(q => q.id.slice(1)).join(' a ')}`;
+    const p = $('#progress'); p.setAttribute('aria-valuenow', state.step); p.firstElementChild.style.width = (state.step / STEPS * 100) + '%';
+    $('#dots').innerHTML = Array.from({ length: STEPS }, (_, i) => `<span class="${i + 1 < state.step ? 'done' : i + 1 === state.step ? 'now' : ''}"></span>`).join('');
+    $('#back').disabled = state.step === 1;
+    $('#next').textContent = state.step === STEPS ? 'Zobrazit výsledky' : 'Pokračovat';
+    $('#qwrap').innerHTML = qs.map(q => {
+      const vals = valsOf(q);
+      const type = q.multi ? 'checkbox' : 'radio';
+      return `<div role="group" aria-labelledby="${q.id}-title" class="qcard ${dir > 0 ? 'slide-in' : dir < 0 ? 'slide-back' : ''}" data-q="${q.id}">
+        <span class="qnum">Otázka ${q.id.slice(1)} z 10</span><h2 id="${q.id}-title">${esc(q.title)}</h2>
+        ${q.hint ? `<p class="qhint">${esc(q.hint)}</p>` : ''}
+        <div class="opts">${q.options.map(o => `
+          <label class="opt ${q.multi ? 'multi' : ''} ${vals.includes(o.value) ? 'on' : ''}">
+            <input type="${type}" name="${q.id}" id="${q.id}-${o.value}" value="${o.value}" ${vals.includes(o.value) ? 'checked' : ''}>
+            <span class="mark" aria-hidden="true"></span><span>${esc(o.label)}</span>
+          </label>`).join('')}</div>
+        <p class="err" role="alert">Vyber prosím odpověď na tuto otázku.</p>
+      </div>`;
+    }).join('');
+    qs.forEach(updateLimits);
+    track('step_view', { attempt: state.attempt, step: state.step });
+  }
+
+  function updateLimits(q) {
+    if (!q.multi) return;
+    const card = $(`[data-q="${q.id}"]`);
+    const vals = valsOf(q).filter(v => v !== 'none');
+    $$('input', card).forEach(inp => {
+      const full = vals.length >= q.multi && !inp.checked && inp.value !== 'none';
+      inp.disabled = full;
+      inp.closest('.opt').classList.toggle('off', full);
+    });
+  }
+
+  $('#qwrap').addEventListener('change', e => {
+    const inp = e.target; if (!inp.name) return;
+    const q = QUESTIONS.find(x => x.id === inp.name);
+    if (q.multi) {
+      let vals = valsOf(q);
+      if (inp.checked) {
+        if (inp.value === 'none') vals = ['none'];                 // „Nemám preferenci“ je neutrální a samostatná
+        else vals = vals.filter(v => v !== 'none').concat(inp.value);
+        if (vals.length > q.multi) vals = vals.slice(-q.multi);    // pojistka: nikdy víc než 2
+      } else vals = vals.filter(v => v !== inp.value);
+      state.answers[q.id] = vals;
+      const card = $(`[data-q="${q.id}"]`);
+      $$('input', card).forEach(i => { i.checked = vals.includes(i.value); i.closest('.opt').classList.toggle('on', i.checked); });
+      updateLimits(q);
+    } else {
+      state.answers[q.id] = inp.value;
+      $$(`input[name="${q.id}"]`).forEach(i => i.closest('.opt').classList.toggle('on', i.checked));
+    }
+    $(`[data-q="${q.id}"]`).classList.remove('missing');
+    save();
+  });
+
+  $('#quiz-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const qs = QUESTIONS.filter(q => q.step === state.step);
+    const missing = qs.filter(q => !valsOf(q).length);
+    qs.forEach(q => $(`[data-q="${q.id}"]`).classList.toggle('missing', missing.includes(q)));
+    if (missing.length) { $(`[data-q="${missing[0].id}"]`).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    track('step_complete', { attempt: state.attempt, step: state.step, answers: Object.fromEntries(qs.map(q => [q.id, state.answers[q.id]])) });
+    if (state.step < STEPS) { state.step++; save(); renderStep(1); scrollTo({ top: 0, behavior: 'smooth' }); }
+    else {
+      computeResults(true);
+      // Po dokončení se odpovědi smažou – další vyplnění začne s prázdným dotazníkem.
+      state.answers = {}; state.step = 1; state.attempt = null; save();
+      location.hash = 'vysledky';
+    }
+  });
+
+  $('#back').addEventListener('click', () => {
+    if (state.step > 1) { state.step--; save(); renderStep(-1); scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+
+  $('#restart').addEventListener('click', () => {
+    state.answers = {}; state.step = 1; state.attempt = null; save();
+  });
+
+  /* ---------- Výsledky ---------- */
+  function computeResults(log) {
+    const { top } = R.recommend(state.answers, SPORTS);
+    state.results = top;
+    store.set('ts_last', state.answers);
+    state.lastAttempt = state.attempt;
+    if (log) track('quiz_complete', { attempt: state.attempt, answers: state.answers, top: top.map(t => ({ id: t.id, percent: t.percent })) });
+  }
+
+  const DESC = ["Intenzivní lekce na speciálním stroji, který napodobuje stoupání do kopce. Silně zapojí nohy a hýždě a přitom šetří klouby.", "Skupinová jízda na stacionárním kole v rytmu hudby. Zátěž si nastavíš sám/sama, takže zvládneš i první lekci.", "Cvičení s vlastní váhou na závěsných popruzích. Posiluje celé tělo, hlavně střed, a obtížnost měníš sklonem.", "Skákání a cvičení na malé trampolíně s madlem. Zábavné kardio, které je šetrné ke kloubům.", "Kondiční lekce s údery a kopy do boxovacího pytle v rytmu hudby. Skvěle vybije stres a nikdo proti tobě nestojí.", "Intervalový trénink na stepovací platformě. Krátké náročné úseky střídá odpočinek a zabrat dostanou hlavně nohy.", "Krátké intervaly naplno, typicky 20 sekund práce a 10 sekund pauzy. Za málo času pořádně prověří kondici.", "Střídáš stanoviště s různými cviky na sílu i kondici. Každý jede svým tempem, ale v partě.", "Lekce inspirovaná baletem, pilates a posilováním u tyče. Drobné přesné pohyby zpevňují tělo a zlepšují držení.", "Klidné cvičení na podložce zaměřené na střed těla. Pomáhá s držením těla a je vhodné i pro začátek.", "Pilates na posuvném lehátku s pružinami. Odpor pomáhá i přidává zátěž a lekce probíhají v malé skupině.", "Dynamičtější forma jógy, která spojuje sílu, rovnováhu a protažení. Zapotíš se, ale pořád se soustředíš na dech.", "Jóga v závěsné síti nad zemí. Uleví zádům, protáhne tělo a dovolí vyzkoušet i pozice hlavou dolů.", "Spojení jógy a pilates. Získáš pružnost i pevný střed těla v klidném tempu.", "Vzdušná akrobacie na zavěšené obruči. Buduje sílu a ladnost a každý nový prvek je malá výzva.", "Taneční lekce pracující se zemí, plynulými přechody a váhou těla. Rozvíjí pohyblivost, koordinaci i vlastní výraz.", "Taneční fitness na latinské i moderní rytmy. Kroky nemusíš umět přesně, hlavní je hýbat se a bavit.", "Energická taneční lekce v brazilských rytmech. Zlepšuje kondici a přináší hlavně dobrou náladu.", "Taneční lekce inspirovaná brazilskými tanci se zaměřením na boky a nohy. Rozvíjí rytmus, kondici a sebevědomí.", "Tanec s vlnivými pohyby boků a trupu. Jemně zpevňuje střed těla a zlepšuje koordinaci.", "Sólový nácvik ženského stylu latinských tanců, hlavně práce rukou, boků a postoje. Hodí se pro ty, kdo už základy mají.", "Tanec, který spojuje techniku baletu s volnějším moderním pohybem. Rozvíjí pružnost, rovnováhu a výraz.", "Párový swingový tanec na moderní hudbu. Je založený na improvizaci a snadno při něm poznáš nové lidi.", "Pouliční taneční styly jako hip hop v podobě lekcí. Učíš se rytmus, choreografie i vlastní styl.", "Rychlá hra s raketou a košíčkem ve dvou nebo čtyřech. Základy pochopíš hned a pořádně se rozhýbeš.", "Klasická raketová hra, která spojuje běh, techniku a taktiku. Hraje se na krytých i venkovních kurtech.", "Plavání ve vlastním tempu v krytém bazénu. Zatěžuje celé tělo a je velmi šetrné ke kloubům.", "Cvičení ve vodě s hudbou a pomůckami. Voda nadnáší, takže posiluješ bez velké zátěže kloubů.", "Běh a atletické disciplíny na stadionu. Tempo i délku tréninku si určuješ podle sebe.", "Lezení po stěně s jištěním na laně ve dvojici. Učí sílu, techniku a důvěru v parťáka.", "Lezení bez lana na nízkých stěnách nad dopadovou matrací. Každá cesta je hádanka pro tělo i hlavu.", "Hra zaměřená na přesný švih a soustředění. Začít můžeš na tréninkové ploše nebo na indoor simulaci.", "Pohodová hra s koulí a kuželkami. Ideální na večer s přáteli, zkušenosti nepotřebuješ.", "Nejznámější týmová hra, kde se běhá, přihrává a střílí na bránu. Buduje vytrvalost i spolupráci.", "Rychlá týmová hra s driblinkem a střelbou na koš. Rozvíjí výbušnost, koordinaci a přehled.", "Hra přes síť, kde záleží na souhře celého týmu. Zlepšuje reakce, výskok a komunikaci.", "Pálkovací hra, která střídá přesnost, sprinty a taktiku. Každý hráč má v týmu svou roli.", "Kontaktní týmová hra s šišatým míčem. Prověří sílu i kondici a stojí na silném týmovém duchu.", "Dynamická hra, kde se míč hází rukou na bránu. Spojuje běh, skoky a souhru.", "Běh v terénu s mapou a buzolou od kontroly ke kontrole. Zaměstná nohy i hlavu.", "Cvičení na nářadí a akrobatické prvky na žíněnkách. Rozvíjí sílu, pružnost a ovládání těla.", "Plynulé překonávání překážek skoky a přeskoky. Učíš se bezpečně padat a pohybovat se s jistotou.", "Japonské bojové umění založené na hodech a držení. Učí sebekontrolu, rovnováhu a respekt k soupeři.", "Volejbal dvojic na písku. Pohyb v písku dá zabrat a v létě má skvělou atmosféru.", "Letní plavání na koupališti pod širým nebem. Spojí kondici s odpočinkem na slunci.", "Jízda na kolečkových bruslích venku nebo na hale mimo ledovou sezónu. Procvičí nohy, rovnováhu i vytrvalost.", "Rekreační jízda na ledě v hale během veřejných hodin. Pohodový zimní pohyb sám/sama i s přáteli.", "Zimní klasika na svahu s možností výuky od úplných základů. Posiluje nohy a učí rovnováhu.", "Jízda z kopce na jednom prkně. Zpočátku chce trpělivost, pak přinese pocit volnosti.", "Jízda na horském kole po upravené trati se skoky a klopenkami. Adrenalin pro ty, kdo mají rádi rychlost."];
+  const about = s => DESC[s.id - 1] || '';
+  // Interní poznámky k ověření se návštěvníkům nezobrazují.
+  const clean = v => /^\s*OVĚŘIT/i.test(v) ? 'Informaci si ověř u poskytovatele' : String(v).replace(/\s*\([^()]*ověř[^()]*\)/gi, '').replace(/[;–]\s*[^;–]*ověř.*$/i, '');
+  const byId = id => SPORTS.find(s => s.id === id);
+  const priceText = (s, alt) => {
+    const p = alt && alt.price ? alt.price : s.price;
+    if (!p) return 'Cena není ověřená – zjisti u poskytovatele';
+    return (p[0] === p[1] ? `${p[0]} Kč` : `${p[0]}–${p[1]} Kč`) + ' za aktivitu (orientačně)';
+  };
+
+  function whyText(t, why) {
+    const shown = why.slice(0, 4).join(', ') + (why.length > 4 ? ` a ${why.length - 4} dalších` : '');
+    return `Shoda v ${t.matched} z 10 otázek${why.length ? `, sedí ${shown}` : ''}.`;
+  }
+
+  function renderResults() {
+    const top = state.results;
+    const best = top[0] ? top[0].percent : 0;
+    $('#lowmatch').innerHTML = best < 60 ? `<div class="lowmatch"><strong>Úplně přesnou shodu jsme nenašly.</strong> Tady jsou tři nejbližší možnosti z naší databáze 50 sportů ve Zlíně – zkus třeba u některých otázek zvolit „Nemám preferenci“.</div>` : '';
+    $('#cards').innerHTML = top.map((t, i) => {
+      const s = byId(t.id);
+      const why = R.reasons(t);
+      return `<article class="rcard ${i === 0 ? 'first' : ''}">
+        <div class="art">${art(s)}<span class="rank">${i + 1}. místo</span><span class="pct"><b>${t.percent} %</b><small>orientační shoda</small></span></div>
+        <div class="rbody">
+          <h3>${esc(s.name)}</h3>
+          ${t.altForm ? `<p class="small" style="margin:0"><strong>Doporučená forma:</strong> ${esc(t.altForm.label)}</p>` : ''}
+          <p style="margin:0">${esc(about(s))}</p>
+          <div class="why"><strong>Proč ti sedí:</strong> ${esc(whyText(t, why))}</div>
+          <div class="meta">
+            <div><strong>Kde</strong><span>${esc(s.place)}</span></div>
+            <div><strong>Cena</strong><span>${esc(priceText(s, t.altForm))}</span></div>
+            ${s.links[0] ? `<div><strong>Web</strong><a href="${esc(s.links[0])}" target="_blank" rel="noopener">Stránka poskytovatele</a></div>` : ''}
+          </div>
+          <button class="btn btn-ghost" type="button" data-detail="${s.id}" data-rank="${i + 1}">Více informací</button>
+        </div>
+      </article>`;
+    }).join('');
+    track('results_view', { attempt: state.lastAttempt, top: top.map(t => t.id) });
+  }
+
+  $('#cards').addEventListener('click', e => {
+    const b = e.target.closest('[data-detail]');
+    const a = e.target.closest('a[href^="http"]');
+    if (a) { const card = a.closest('.rcard'); const id = Number($('[data-detail]', card).dataset.detail); track('provider_click', { attempt: state.lastAttempt, id }); }
+    if (!b) return;
+    const s = byId(Number(b.dataset.detail));
+    const t = state.results.find(x => x.id === s.id);
+    track('sport_click', { attempt: state.lastAttempt, id: s.id, rank: Number(b.dataset.rank) });
+    const d = $('#detail');
+    const rows = [['Místo / poskytovatel', s.place], ['Cena za aktivitu', s.text.price], ['Délka', s.text.duration],
+      ['Úroveň', s.text.level], ['Vybavení', s.text.equipment], ['Intenzita', s.text.intensity], ['Forma', s.text.form],
+      ['Prostředí', s.text.env], ['Sezóna', s.text.season], ['Typ pohybu', s.text.moves], ];
+    d.innerHTML = `<div class="dlg-head">${art(s)}<button class="dlg-close" type="button" aria-label="Zavřít">×</button></div>
+      <div class="dlg-body">
+        <h2 id="detail-title">${esc(s.name)}</h2>
+        <p class="muted">Orientační shoda ${t.percent} %</p>
+        ${t.altForm ? `<p><strong>Doporučená forma:</strong> ${esc(t.altForm.label)}</p>` : ''}
+        <p>${esc(about(s))}</p>
+        <dl class="facts">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(clean(v))}</dd>`).join('')}</dl>
+        <p style="margin-top:16px">${s.links.map(l => `<a href="${esc(l)}" target="_blank" rel="noopener">${esc(l.replace(/^https?:\/\//, ''))}</a>`).join('<br>')}</p>
+        <p class="small muted">Údaje z databáze TRYSPORT ZLÍN, ověřováno na webech poskytovatelů k 20. 12. 2026. Mohou se měnit.</p>
+      </div>`;
+    $('.dlg-close', d).addEventListener('click', () => d.close());
+    d.showModal();
+  });
+  $('#detail').addEventListener('click', e => { if (e.target.id === 'detail') e.target.close(); });
+
+  /* ---------- Start ---------- */
+  (async () => {
+    try {
+      const data = window.TS_DATA || await (await fetch('data/sports.json')).json();
+      SPORTS = data.sports;
+    } catch { showNotice('Nepodařilo se načíst databázi sportů. Zkus obnovit stránku.'); }
+    const last = store.get('ts_last');
+    if (last && SPORTS.length) { if (last.q3 === 'both') last.q3 = 'none'; state.results = R.recommend(last, SPORTS).top; }
+    track('visit', { path: location.hash || '/' });
+    route();
+  })();
+}
+
+</script>
+</body>
+</html>
